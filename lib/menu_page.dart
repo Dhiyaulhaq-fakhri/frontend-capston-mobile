@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:frontend_capston/catalog_page.dart';
 import 'package:frontend_capston/edukasi_page.dart';
@@ -16,9 +15,7 @@ class MenuPage extends StatefulWidget {
 }
 
 class _MenuPageState extends State<MenuPage> {
-  final TextEditingController _searchController =
-      TextEditingController();
-
+  final TextEditingController _searchController = TextEditingController();
 
   // COLORS
   static const Color pageBg = Color(0xFFFAF8FF);
@@ -38,7 +35,6 @@ class _MenuPageState extends State<MenuPage> {
     return Scaffold(
       backgroundColor: pageBg,
 
-
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -46,7 +42,6 @@ class _MenuPageState extends State<MenuPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // BANNER
               _banner(),
 
@@ -58,10 +53,7 @@ class _MenuPageState extends State<MenuPage> {
               const SizedBox(height: 17),
 
               // TRANSAKSI & MARKETPLACE
-              _sectionTitle(
-                'Transaksi & Marketplace',
-                color: darkGreen,
-              ),
+              _sectionTitle('Transaksi & Marketplace', color: darkGreen),
 
               const SizedBox(height: 15),
 
@@ -72,17 +64,19 @@ class _MenuPageState extends State<MenuPage> {
                 popular: true,
                 longDescription: 'Jelajahi berbagai pilihan sapi, kambing, dan domba berkualitas unggul dari peternak terpercaya. Dilengkapi dengan detail bobot, usia, serta jaminan 100% sehat dan layak kurban.',
                 onButtonPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const CatalogPage()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const CatalogPage(),
+                    ),
+                  );
                 },
               ),
 
               const SizedBox(height: 14),
 
               // INOVASI & LAYANAN
-              _sectionTitle(
-                'Inovasi & Layanan Unggulan',
-                color: orange,
-              ),
+              _sectionTitle('Inovasi & Layanan Unggulan', color: orange),
 
               const SizedBox(height: 15),
 
@@ -93,7 +87,12 @@ class _MenuPageState extends State<MenuPage> {
                 popular: true,
                 longDescription: 'Tabung dana kurban secara bertahap setiap bulan sesuai kemampuan Anda. Pembayaran terencana agar ibadah kurban terasa ringan tanpa beban di akhir.',
                 onButtonPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const TabunganPage()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TabunganPage(),
+                    ),
+                  );
                 },
               ),
 
@@ -106,7 +105,7 @@ class _MenuPageState extends State<MenuPage> {
                 popular: false,
                 longDescription: 'Solusi cerdas berkurban sapi dengan biaya lebih terjangkau. Gabung bersama 2 - 7 sohibul kurban lainnya untuk mendapatkan sapi kualitas premium',
                 // onButtonPressed: () {
-                  
+
                 // },
               ),
 
@@ -119,17 +118,19 @@ class _MenuPageState extends State<MenuPage> {
                 popular: false,
                 longDescription: 'Beli bibit ternak sekarang dan biarkan mitra kami merawatnya. Saat panen, pilih untuk mengambil hewan dewasa atau cairkan dalam bentuk bagi hasil penjualan.',
                 onButtonPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const  QurvestPage()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const QurvestPage(),
+                    ),
+                  );
                 },
               ),
 
               const SizedBox(height: 18),
 
               // FITUR LAINNYA
-              _sectionTitle(
-                'Fitur - Fitur lainnya',
-                color: orange,
-              ),
+              _sectionTitle('Fitur - Fitur lainnya', color: orange),
 
               const SizedBox(height: 15),
 
@@ -140,7 +141,12 @@ class _MenuPageState extends State<MenuPage> {
                 popular: true,
                 longDescription: 'Cek tanggalan Hijriah harian yang akurat. Dilengkapi dengan penanda hari-hari besar Islam dan jadwal puasa sunnah (seperti Arafah dan Tarwiyah) sepanjang tahun.',
                 onButtonPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const KalenderPage()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const KalenderPage(),
+                    ),
+                  );
                 },
               ),
 
@@ -153,7 +159,12 @@ class _MenuPageState extends State<MenuPage> {
                 popular: true,
                 longDescription: 'Transparansi harga sapi dan kambing di ujung jari Anda. Lihat riwayat grafik harga terkini dan proyeksi kenaikan menjelang Idul Adha agar perencanaan dana lebih presisi.',
                 onButtonPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const TrendhargaPage()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TrendhargaPage(),
+                    ),
+                  );
                 },
               ),
 
@@ -166,18 +177,20 @@ class _MenuPageState extends State<MenuPage> {
                 popular: false,
                 longDescription: 'Pelajari tata cara, syarat sah hewan, dan hukum pembagian daging kurban sesuai sunnah. Pastikan ibadah Anda sempurna berdasarkan dalil yang sahih.',
                 onButtonPressed: () {
-                //   // Nanti kalau halaman katalog sudah siap, isi di sini
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const EdukasiPage()));
+                  //   // Nanti kalau halaman katalog sudah siap, isi di sini
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const EdukasiPage(),
+                    ),
+                  );
                 },
               ),
 
               const SizedBox(height: 18),
 
               // KEMITRAAN
-              _sectionTitle(
-                'Kemitraan & Pusat Bantuan',
-                color: orange,
-              ),
+              _sectionTitle('Kemitraan & Pusat Bantuan', color: orange),
 
               const SizedBox(height: 15),
 
@@ -188,7 +201,12 @@ class _MenuPageState extends State<MenuPage> {
                 popular: true,
                 longDescription: 'Bergabunglah dalam ekosistem Qurbankan. Daftarkan peternakan Anda, jangkau ribuan pembeli digital, dan tingkatkan penjualan hewan kurban dengan sistem yang transparan.',
                 onButtonPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const KemitraanPage()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const KemitraanPage(),
+                    ),
+                  );
                 },
               ),
 
@@ -206,7 +224,6 @@ class _MenuPageState extends State<MenuPage> {
       // =====================================
       // BOTTOM NAVIGATION FIXED
       // =====================================
-
     );
   }
 
@@ -264,11 +281,7 @@ class _MenuPageState extends State<MenuPage> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.manage_search,
-            color: darkGreen,
-            size: 20,
-          ),
+          const Icon(Icons.manage_search, color: darkGreen, size: 20),
 
           const SizedBox(width: 7),
 
@@ -276,17 +289,13 @@ class _MenuPageState extends State<MenuPage> {
             child: TextField(
               controller: _searchController,
               textAlignVertical: TextAlignVertical.center,
-              style: const TextStyle(
-                fontSize: 12,
-                color: textDark,
-              ),
+              style: const TextStyle(fontSize: 12, color: textDark),
+              onChanged: (value) {
+                setState(() {});
+              },
               decoration: const InputDecoration(
-                hintText:
-                    'Cari layanan, fitur, panduan, atau sertifikat...',
-                hintStyle: TextStyle(
-                  color: Color(0xFF89918D),
-                  fontSize: 12,
-                ),
+                hintText: 'Cari layanan, fitur, panduan, atau sertifikat...',
+                hintStyle: TextStyle(color: Color(0xFF89918D), fontSize: 12),
                 border: InputBorder.none,
                 isCollapsed: true,
               ),
@@ -295,20 +304,15 @@ class _MenuPageState extends State<MenuPage> {
 
           GestureDetector(
             onTap: () {
-              _searchController.clear();
+              if (_searchController.text.isNotEmpty) {
+                _searchController.clear();
+                setState(() {});
+              }
             },
-            child: Container(
-              width: 27,
-              height: 27,
-              decoration: const BoxDecoration(
-                color: Color(0xFFE9EBFF),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.close,
-                size: 17,
-                color: Color(0xFF596174),
-              ),
+            child: Icon(
+              _searchController.text.isEmpty ? Icons.search : Icons.close,
+              size: 20,
+              color: darkGreen,
             ),
           ),
         ],
@@ -320,10 +324,7 @@ class _MenuPageState extends State<MenuPage> {
   // SECTION TITLE
   // ==========================================
 
-  Widget _sectionTitle(
-    String title, {
-    required Color color,
-  }) {
+  Widget _sectionTitle(String title, {required Color color}) {
     return Row(
       children: [
         Container(
@@ -356,17 +357,13 @@ class _MenuPageState extends State<MenuPage> {
   Widget _guaranteeCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 14,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       decoration: BoxDecoration(
         color: const Color(0xFFE9ECFF),
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(
         children: [
-
           Container(
             width: 40,
             height: 40,
@@ -387,7 +384,6 @@ class _MenuPageState extends State<MenuPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 Text(
                   'Jaminan Amanah & Syariah 100%',
                   style: TextStyle(
@@ -403,11 +399,7 @@ class _MenuPageState extends State<MenuPage> {
                 Text(
                   'Diawasi Dewan Syariah Nasional, Dewan Pakar '
                   'Peternakan IPB, & Sertifikasi Halal.',
-                  style: TextStyle(
-                    color: textMuted,
-                    fontSize: 11,
-                    height: 1.3,
-                  ),
+                  style: TextStyle(color: textMuted, fontSize: 11, height: 1.3),
                 ),
               ],
             ),
@@ -454,7 +446,7 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          _isExpanded = !_isExpanded; 
+          _isExpanded = !_isExpanded;
         });
       },
       child: AnimatedContainer(
@@ -465,8 +457,8 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(13),
-          border: _isExpanded 
-              ? Border.all(color: darkGreen.withValues(alpha: 0.3), width: 1.5) 
+          border: _isExpanded
+              ? Border.all(color: darkGreen.withValues(alpha: 0.3), width: 1.5)
               : null,
           boxShadow: const [
             BoxShadow(
@@ -514,7 +506,10 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                           if (widget.popular) ...[
                             const SizedBox(width: 7),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFFFDDBB),
                                 borderRadius: BorderRadius.circular(20),
@@ -570,12 +565,16 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                       padding: const EdgeInsets.only(top: 12),
                       decoration: BoxDecoration(
                         border: Border(
-                          top: BorderSide(color: Colors.grey.shade200, width: 1),
+                          top: BorderSide(
+                            color: Colors.grey.shade200,
+                            width: 1,
+                          ),
                         ),
                       ),
                       // Bungkus dengan Column untuk menaruh Deskripsi & Tombol
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch, // Agar tombol full width
+                        crossAxisAlignment: CrossAxisAlignment
+                            .stretch, // Agar tombol full width
                         children: [
                           // 1. Teks Deskripsi
                           Text(
@@ -587,30 +586,53 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          
+
                           // 2. TOMBOL AKSI
                           Align(
-                            alignment: Alignment.centerRight, // Posisi tombol di kanan
+                            alignment:
+                                Alignment.centerRight, // Posisi tombol di kanan
                             child: SizedBox(
                               height: 36,
                               child: ElevatedButton(
-                                onPressed: widget.onButtonPressed ?? () {
-                                  // Aksi default jika onButtonPressed belum diisi
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(content: Text('Halaman belum tersedia')),
-                                  );
-                                },
+                                onPressed:
+                                    widget.onButtonPressed ??
+                                    () {
+                                      // Aksi default jika onButtonPressed belum diisi
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'Halaman belum tersedia',
+                                              ),
+                                            ),
+                                          );
+                                    },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: darkGreen,
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
                                 ),
                                 child: const Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text("Selengkapnya", style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                                    Text(
+                                      "Selengkapnya",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                     SizedBox(width: 4),
-                                    Icon(Icons.arrow_forward, color: Colors.white, size: 14),
+                                    Icon(
+                                      Icons.arrow_forward,
+                                      color: Colors.white,
+                                      size: 14,
+                                    ),
                                   ],
                                 ),
                               ),

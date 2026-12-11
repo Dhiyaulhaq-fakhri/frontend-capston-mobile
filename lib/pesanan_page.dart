@@ -1,59 +1,134 @@
-// ignore_for_file: unused_element
+// ignore_for_file: unnecessary_underscores
 
 import 'package:flutter/material.dart';
 import 'package:frontend_capston/rawat_page.dart';
 import 'package:frontend_capston/tracking_page.dart';
 
-// Status pesanan, dipakai untuk filter chip
-enum OrderStatus { berlangsung, selesai, dibatalkan }
+// Status ini mengikuti enum OrderStatus pada backend.
+// TODO(API): Saat integrasi, konversi nilai status dari JSON ke enum ini.
+enum OrderStatus { pending, paid, processing, shipped, completed, cancelled }
 
-// Model data satu kartu pesanan.
-// Nanti diganti dengan data dari API (fromJson).
+// Filter tampilan disederhanakan untuk kebutuhan pembeli.
+// Beberapa status backend masuk ke satu kelompok filter.
+enum OrderFilter { semua, berlangsung, selesai, dibatalkan }
+
+enum OrderDetailType { tracking, rawat }
+
+// Model tampilan pesanan. Field disiapkan agar mudah dipetakan dari response API.
 class _Order {
+  final int id;
+  final String orderNumber;
   final OrderStatus status;
-  final String category; // contoh: "Sapi Limousin (420 kg)"
-  final IconData categoryIcon;
-  final Color categoryBg;
-  final Color categoryFg;
-  final String trxId;
-  final String title; // judul status / progress
-  final bool titleDot; // titik oranye di depan judul
-  final String detail; // "Tujuan: ...", "Atas Nama: ...", "Bobot: ..."
-  final String detailBold; // bagian tebal dari detail
-  final String location;
-  final double? progress; // 0.0 - 1.0, null = tanpa progress bar
-  final String? progressLabel; // contoh: "6/7 Shohibul"
-  final String? thumbBadge; // contoh: "1/7" (kiri atas foto)
-  final bool thumbCheck; // centang di kanan bawah foto
-  final String summaryLabel;
-  final int amount;
-  final String? badgeText; // contoh: "Lunas Escrow"
-  final IconData? badgeIcon;
-  final String? note; // teks kecil di kanan kotak ringkasan
-  final String? image; // path asset, null = placeholder
+  final String orderType;
+  final String livestockName;
+  final String animalType;
+  final String breed;
+  final String weight;
+  final String sellerName;
+  final String sellerLocation;
+  final String? imageUrl;
+  final int totalAmount;
+  final DateTime createdAt;
+  final String? shippingAddress;
+  final String? paymentLabel;
+  final String? progressLabel;
+  final double? progress;
+  final OrderDetailType detailType;
 
   const _Order({
+    required this.id,
+    required this.orderNumber,
     required this.status,
-    required this.category,
-    required this.categoryIcon,
-    required this.categoryBg,
-    required this.categoryFg,
-    required this.trxId,
-    required this.title,
-    this.titleDot = false,
-    required this.detail,
-    this.detailBold = '',
-    required this.location,
-    this.progress,
+    required this.orderType,
+    required this.livestockName,
+    required this.animalType,
+    required this.breed,
+    required this.weight,
+    required this.sellerName,
+    required this.sellerLocation,
+    required this.totalAmount,
+    required this.createdAt,
+    this.imageUrl,
+    this.shippingAddress,
+    this.paymentLabel,
     this.progressLabel,
-    this.thumbBadge,
-    this.thumbCheck = false,
-    required this.summaryLabel,
-    required this.amount,
-    this.badgeText,
-    this.badgeIcon,
-    this.note,
-  }) : image = null;
+    this.progress,
+    this.detailType = OrderDetailType.tracking,
+  });
+
+  // TODO(API): Buat factory _Order.fromJson(Map<String, dynamic> json)
+  // untuk memetakan response GET /orders/my ke model ini.
+
+  bool get isOngoing =>
+      status == OrderStatus.pending ||
+      status == OrderStatus.paid ||
+      status == OrderStatus.processing ||
+      status == OrderStatus.shipped;
+
+  String get statusLabel {
+    switch (status) {
+      case OrderStatus.pending:
+        return 'Menunggu pembayaran';
+      case OrderStatus.paid:
+        return 'Pembayaran berhasil';
+      case OrderStatus.processing:
+        return 'Sedang diproses';
+      case OrderStatus.shipped:
+        return 'Dalam pengiriman';
+      case OrderStatus.completed:
+        return 'Pesanan selesai';
+      case OrderStatus.cancelled:
+        return 'Pesanan dibatalkan';
+    }
+  }
+
+  Color get statusColor {
+    switch (status) {
+      case OrderStatus.pending:
+        return const Color(0xFFB7791F);
+      case OrderStatus.paid:
+      case OrderStatus.processing:
+        return const Color(0xFF2563A6);
+      case OrderStatus.shipped:
+        return const Color(0xFF0B7650);
+      case OrderStatus.completed:
+        return const Color(0xFF287A46);
+      case OrderStatus.cancelled:
+        return const Color(0xFFB54747);
+    }
+  }
+
+  Color get statusBackground {
+    switch (status) {
+      case OrderStatus.pending:
+        return const Color(0xFFFFF3D8);
+      case OrderStatus.paid:
+      case OrderStatus.processing:
+        return const Color(0xFFEAF2FC);
+      case OrderStatus.shipped:
+      case OrderStatus.completed:
+        return const Color(0xFFE8F5EC);
+      case OrderStatus.cancelled:
+        return const Color(0xFFFCECEC);
+    }
+  }
+
+  String get progressDescription {
+    switch (status) {
+      case OrderStatus.pending:
+        return 'Selesaikan pembayaran agar pesanan dapat diproses.';
+      case OrderStatus.paid:
+        return 'Pembayaran diterima. Pesanan menunggu diproses peternak.';
+      case OrderStatus.processing:
+        return 'Peternak sedang menyiapkan hewan pesananmu.';
+      case OrderStatus.shipped:
+        return 'Pesanan sedang dalam perjalanan menuju tujuan.';
+      case OrderStatus.completed:
+        return 'Transaksi telah selesai.';
+      case OrderStatus.cancelled:
+        return 'Pesanan ini telah dibatalkan.';
+    }
+  }
 }
 
 class PesananPage extends StatefulWidget {
@@ -64,115 +139,168 @@ class PesananPage extends StatefulWidget {
 }
 
 class _PesananPageState extends State<PesananPage> {
-  // Warna utama (disamakan dengan halaman lain)
-  final Color primaryGreen = const Color(0xFF1B5E20);
-  final Color darkGreen = const Color(0xFF0B3D20);
-  final Color softBox = const Color(0xFFEEF0FB);
+  static const Color _green = Color(0xFF2B4234);
+  static const Color _greenDark = Color(0xFF1D3025);
+  static const Color _pageBackground = Color(0xFFF5F7F4);
 
-  // Filter yang sedang aktif: 0 Semua, 1 Berlangsung, 2 Selesai, 3 Dibatalkan
-  int _selectedFilter = 0;
+  OrderFilter _selectedFilter = OrderFilter.semua;
+  String _searchQuery = '';
 
-  // Data sementara, nanti diganti dari API
-  final List<_Order> _orders = const [
+  // PREVIEW MODE:
+  // Data lokal ini membuat halaman tetap bisa diuji sebelum backend tersedia.
+  // TODO(API): Ganti sumber _previewOrders dengan hasil OrderService.getMyOrders().
+  final List<_Order> _previewOrders = [
     _Order(
-      status: OrderStatus.berlangsung,
-      category: "Sapi Limousin (420 kg)",
-      categoryIcon: Icons.settings_outlined,
-      categoryBg: Color(0xFFC8F5C8),
-      categoryFg: Color(0xFF0B3D20),
-      trxId: "#TRX-QBN-77291",
-      title: "Armada Menuju Lokasi (H-2)",
-      titleDot: true,
-      detail: "Tujuan: ",
-      detailBold: "Masjid Al-Falah Kebayoran Baru",
-      location: "Rajegwesi, Tegal",
-      thumbCheck: true,
-      summaryLabel: "Total Transaksi",
-      amount: 29100000,
-      badgeText: "Lunas Escrow",
-      badgeIcon: Icons.lock_outline,
+      id: 1,
+      orderNumber: 'INV-20261208-0001',
+      status: OrderStatus.shipped,
+      orderType: 'sale',
+      livestockName: 'Sapi Limousin',
+      animalType: 'Sapi',
+      breed: 'Limousin',
+      weight: '420 kg',
+      sellerName: 'Peternakan Berkah Ternak',
+      sellerLocation: 'Rajegwesi, Tegal',
+      totalAmount: 29100000,
+      createdAt: DateTime(2026, 12, 6),
+      shippingAddress: 'Masjid Al-Falah, Kebayoran Baru',
+      paymentLabel: 'Pembayaran terverifikasi',
     ),
     _Order(
-      status: OrderStatus.berlangsung,
-      category: "Simental 450 kg",
-      categoryIcon: Icons.groups_2_outlined,
-      categoryBg: Color(0xFFFFE0C2),
-      categoryFg: Color(0xFF8A4B0F),
-      trxId: "#TRX-PTG-91023",
-      title: "Progress Kuota Jamaah",
-      detail: "Atas Nama: ",
-      detailBold: "M. Irhash Syahid (Porsi 1)",
-      location: "Kandang Wedus Dukuhturi, Tegal",
-      progress: 6 / 7,
-      progressLabel: "6/7 Shohibul",
-      thumbBadge: "1/7",
-      summaryLabel: "Porsi tersedia (1/7)",
-      amount: 4250000,
-      badgeText: "Lunas Terverifikasi",
+      id: 2,
+      orderNumber: 'INV-20261207-0002',
+      status: OrderStatus.processing,
+      orderType: 'sale',
+      livestockName: 'Sapi Simental',
+      animalType: 'Sapi',
+      breed: 'Simental',
+      weight: '450 kg',
+      sellerName: 'Kandang Makmur',
+      sellerLocation: 'Dukuhturi, Tegal',
+      totalAmount: 4250000,
+      createdAt: DateTime(2026, 12, 7),
+      paymentLabel: 'Pembayaran terverifikasi',
     ),
     _Order(
-      status: OrderStatus.berlangsung,
-      category: "Domba Garut",
-      categoryIcon: Icons.spa_outlined,
-      categoryBg: Color(0xFFE2E8E2),
-      categoryFg: Color(0xFF0B3D20),
-      trxId: "#TRX-RWT-33019",
-      title: "Hari ke-45 dari 90 (Fase Penggemukan)",
-      detail: "Bobot: ",
-      detailBold: "34.5 kg / Target: 40 kg",
-      location: "Kandang Wedus Pagedangan, Tegal",
-      summaryLabel: "Nilai Investasi Akad",
-      amount: 2850000,
-      note: "Termasuk Pakan &\nPerawatan 3 Bln",
+      id: 3,
+      orderNumber: 'INV-20261205-0003',
+      status: OrderStatus.pending,
+      orderType: 'sale',
+      livestockName: 'Domba Garut',
+      animalType: 'Domba',
+      breed: 'Garut',
+      weight: '34,5 kg',
+      sellerName: 'Kandang Wedus',
+      sellerLocation: 'Pagedangan, Tegal',
+      totalAmount: 2850000,
+      createdAt: DateTime(2026, 12, 5),
+      paymentLabel: 'Menunggu pembayaran',
+    ),
+    _Order(
+      id: 4,
+      orderNumber: 'INV-20261128-0004',
+      status: OrderStatus.completed,
+      orderType: 'sale',
+      livestockName: 'Kambing Jawa Randu',
+      animalType: 'Kambing',
+      breed: 'Jawa Randu',
+      weight: '32 kg',
+      sellerName: 'Peternakan Sumber Rezeki',
+      sellerLocation: 'Slawi, Tegal',
+      totalAmount: 3250000,
+      createdAt: DateTime(2026, 11, 28),
+      paymentLabel: 'Lunas',
+    ),
+    _Order(
+      id: 5,
+      orderNumber: 'INV-20261120-0005',
+      status: OrderStatus.cancelled,
+      orderType: 'sale',
+      livestockName: 'Domba Ekor Gemuk',
+      animalType: 'Domba',
+      breed: 'Ekor Gemuk',
+      weight: '38 kg',
+      sellerName: 'Kandang Barokah',
+      sellerLocation: 'Adiwerna, Tegal',
+      totalAmount: 3100000,
+      createdAt: DateTime(2026, 11, 20),
+      paymentLabel: 'Dibatalkan',
     ),
   ];
 
-  // Daftar pesanan sesuai filter yang dipilih
   List<_Order> get _filteredOrders {
+    Iterable<_Order> result = _previewOrders;
+
     switch (_selectedFilter) {
-      case 1:
-        return _orders.where((o) => o.status == OrderStatus.berlangsung).toList();
-      case 2:
-        return _orders.where((o) => o.status == OrderStatus.selesai).toList();
-      case 3:
-        return _orders.where((o) => o.status == OrderStatus.dibatalkan).toList();
-      default:
-        return _orders;
+      case OrderFilter.semua:
+        break;
+      case OrderFilter.berlangsung:
+        result = result.where((order) => order.isOngoing);
+        break;
+      case OrderFilter.selesai:
+        result = result.where((order) => order.status == OrderStatus.completed);
+        break;
+      case OrderFilter.dibatalkan:
+        result = result.where((order) => order.status == OrderStatus.cancelled);
+        break;
+    }
+
+    final query = _searchQuery.trim().toLowerCase();
+    if (query.isNotEmpty) {
+      result = result.where(
+        (order) =>
+            order.orderNumber.toLowerCase().contains(query) ||
+            order.livestockName.toLowerCase().contains(query) ||
+            order.sellerName.toLowerCase().contains(query),
+      );
+    }
+
+    return result.toList();
+  }
+
+  int _countFor(OrderFilter filter) {
+    switch (filter) {
+      case OrderFilter.semua:
+        return _previewOrders.length;
+      case OrderFilter.berlangsung:
+        return _previewOrders.where((order) => order.isOngoing).length;
+      case OrderFilter.selesai:
+        return _previewOrders
+            .where((order) => order.status == OrderStatus.completed)
+            .length;
+      case OrderFilter.dibatalkan:
+        return _previewOrders
+            .where((order) => order.status == OrderStatus.cancelled)
+            .length;
     }
   }
+
+  int get _ongoingCount =>
+      _previewOrders.where((order) => order.isOngoing).length;
 
   @override
   Widget build(BuildContext context) {
     final orders = _filteredOrders;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7FD),
+      backgroundColor: _pageBackground,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. JUDUL
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-              child: Text(
-                "Daftar Pesanan & Akad",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: darkGreen),
-              ),
-            ),
-
-            // 2. FILTER CHIP
-            _buildFilterChips(),
-            const SizedBox(height: 12),
-
-            // 3. DAFTAR KARTU (atau tampilan kosong)
+            _buildHeader(),
+            _buildSearchField(),
+            _buildOverview(),
+            _buildFilterSection(),
             Expanded(
               child: orders.isEmpty
                   ? _buildEmptyState()
                   : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                       itemCount: orders.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: 16),
-                      itemBuilder: (context, index) => _buildOrderCard(orders[index]),
+                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) =>
+                          _buildOrderCard(orders[index]),
                     ),
             ),
           ],
@@ -181,424 +309,559 @@ class _PesananPageState extends State<PesananPage> {
     );
   }
 
-  // --- LOGIKA ---
-
-  // Format angka: 29100000 -> Rp 29.100.000 (tanpa package intl)
-  String _formatRupiah(int value) {
-    final text = value.toString().replaceAllMapped(
-          RegExp(r'\B(?=(\d{3})+(?!\d))'),
-          (match) => '.',
-        );
-    return "Rp $text";
-  }
-
-  // Hitung jumlah pesanan per filter (untuk angka di chip)
-  int _countFor(int filterIndex) {
-    switch (filterIndex) {
-      case 0:
-        return _orders.length;
-      case 1:
-        return _orders.where((o) => o.status == OrderStatus.berlangsung).length;
-      case 2:
-        return _orders.where((o) => o.status == OrderStatus.selesai).length;
-      default:
-        return _orders.where((o) => o.status == OrderStatus.dibatalkan).length;
-    }
-  }
-
-  // Navigasi sementara ke halaman placeholder.
-    void _openDetail(_Order order) {
-    // Cek kategori atau status dari pesanan
-    if (order.category.contains("Domba")) {
-      // Jika Domba, arahkan ke halaman Domba
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const RawatTernakPage(), // Ganti dengan class halaman Domba
-        ),
-      );
-    } else {
-      // Jika Sapi / Simental / Lainnya, arahkan ke halaman Sapi
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const TrackingPage(), // Ganti dengan class halaman Sapi
-        ),
-      );
-    }
-  }
-
-  // --- WIDGET HELPER ---
-
-  // Baris filter yang bisa digeser ke samping
-  Widget _buildFilterChips() {
-    const labels = ["Semua", "Berlangsung", "Selesai", "Dibatalkan"];
-
-    return SizedBox(
-      height: 36,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: labels.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 8),
-        itemBuilder: (context, index) {
-          final bool isSelected = _selectedFilter == index;
-          final int count = _countFor(index);
-          // Angka hanya ditampilkan jika ada isinya
-          final String text = count > 0 ? "${labels[index]} ($count)" : labels[index];
-
-          return GestureDetector(
-            onTap: () => setState(() => _selectedFilter = index),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isSelected ? darkGreen : const Color(0xFFE6E9F7),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                text,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isSelected ? Colors.white : darkGreen,
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  // Tampilan jika filter tidak punya data
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+  // Header halaman.
+  Widget _buildHeader() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+      child: Row(
         children: [
-          Icon(Icons.receipt_long_outlined, size: 48, color: Colors.grey.shade400),
-          const SizedBox(height: 12),
-          const Text(
-            "Belum ada pesanan di sini",
-            style: TextStyle(fontSize: 13, color: Colors.black54),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Pesanan Saya',
+                  style: TextStyle(
+                    color: _greenDark,
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Pantau transaksi dan status hewan pesananmu',
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(Icons.receipt_long_outlined, color: _green),
           ),
         ],
       ),
     );
   }
 
-  // Satu kartu pesanan (dipakai untuk ketiga jenis)
+  // Pencarian lokal; nantinya bisa dipindahkan menjadi query parameter API.
+  Widget _buildSearchField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Container(
+        height: 46,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: const Color(0xFFE8ECE7)),
+        ),
+        child: TextField(
+          onChanged: (value) => setState(() => _searchQuery = value),
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: 'Cari nomor pesanan atau nama hewan',
+            hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+            prefixIcon: const Icon(Icons.search, size: 20, color: _green),
+            suffixIcon: _searchQuery.isEmpty
+                ? null
+                : IconButton(
+                    onPressed: () => setState(() => _searchQuery = ''),
+                    icon: const Icon(Icons.close, size: 18),
+                  ),
+            border: InputBorder.none,
+            contentPadding: const EdgeInsets.symmetric(vertical: 13),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Ringkasan jumlah pesanan aktif.
+  Widget _buildOverview() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: _green,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Pesanan yang perlu dipantau',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.78),
+                      fontSize: 11,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    '$_ongoingCount pesanan berlangsung',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.13),
+                borderRadius: BorderRadius.circular(13),
+              ),
+              child: const Icon(
+                Icons.local_shipping_outlined,
+                color: Colors.white,
+                size: 23,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Filter chip dengan jumlah data dari masing-masing kategori.
+  Widget _buildFilterSection() {
+    const filters = [
+      OrderFilter.semua,
+      OrderFilter.berlangsung,
+      OrderFilter.selesai,
+      OrderFilter.dibatalkan,
+    ];
+    const labels = {
+      OrderFilter.semua: 'Semua',
+      OrderFilter.berlangsung: 'Berlangsung',
+      OrderFilter.selesai: 'Selesai',
+      OrderFilter.dibatalkan: 'Dibatalkan',
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(18, 0, 18, 10),
+          child: Text(
+            'Riwayat pesanan',
+            style: TextStyle(
+              color: _greenDark,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 38,
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            scrollDirection: Axis.horizontal,
+            itemCount: filters.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (context, index) {
+              final filter = filters[index];
+              final selected = _selectedFilter == filter;
+              final count = _countFor(filter);
+
+              return InkWell(
+                borderRadius: BorderRadius.circular(22),
+                onTap: () => setState(() => _selectedFilter = filter),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: selected ? _green : Colors.white,
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: selected ? _green : const Color(0xFFE5EAE4),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        labels[filter]!,
+                        style: TextStyle(
+                          color: selected ? Colors.white : _greenDark,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? Colors.white.withValues(alpha: 0.18)
+                              : const Color(0xFFF0F3EF),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '$count',
+                          style: TextStyle(
+                            color: selected ? Colors.white : _green,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+      ],
+    );
+  }
+
+  // Kartu kosong ketika hasil filter atau pencarian tidak ditemukan.
+  Widget _buildEmptyState() {
+    final hasSearch = _searchQuery.trim().isNotEmpty;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 76,
+              height: 76,
+              decoration: const BoxDecoration(
+                color: Color(0xFFE9EFE8),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.receipt_long_outlined,
+                size: 34,
+                color: _green,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              hasSearch ? 'Pesanan tidak ditemukan' : 'Belum ada pesanan',
+              style: const TextStyle(
+                color: _greenDark,
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              hasSearch
+                  ? 'Coba gunakan nomor transaksi atau nama hewan lain.'
+                  : 'Pesanan yang kamu buat akan muncul di halaman ini.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Kartu pesanan dibuat konsisten untuk semua status transaksi.
   Widget _buildOrderCard(_Order order) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: const Color(0xFFE9EDE8)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
+            color: Colors.black.withValues(alpha: 0.035),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Baris atas: kategori + nomor transaksi
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(child: _buildCategoryBadge(order)),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE6E9F7),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  order.trxId,
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: darkGreen),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-
-          // Foto + info
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildThumbnail(order),
-              const SizedBox(width: 12),
-              Expanded(child: _buildOrderInfo(order)),
-            ],
-          ),
-          const SizedBox(height: 12),
-
-          // Kotak ringkasan nominal
-          _buildSummaryBox(order),
-          const SizedBox(height: 12),
-
-          // Tombol detail
-          SizedBox(
-            width: double.infinity,
-            height: 42,
-            child: ElevatedButton.icon(
-              onPressed: () => _openDetail(order),
-              icon: const Icon(Icons.location_on_outlined, size: 16),
-              label: const Text("Lihat Selengkapnya"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: darkGreen,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Badge kategori (Sapi / Simental / Domba)
-  Widget _buildCategoryBadge(_Order order) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(order.categoryIcon, size: 18, color: darkGreen),
-        const SizedBox(width: 6),
-        Flexible(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(
-              color: order.categoryBg,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Text(
-              order.category,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: order.categoryFg),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // Foto hewan. Jika belum ada gambar, tampil placeholder.
-  Widget _buildThumbnail(_Order order) {
-    return SizedBox(
-      width: 84,
-      height: 84,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: order.image != null
-                ? Image.asset(order.image!, width: 84, height: 84, fit: BoxFit.cover)
-                : Container(
-                    width: 84,
-                    height: 84,
-                    color: const Color(0xFFD9D2C5),
-                    child: const Icon(Icons.pets, size: 34, color: Color(0xFF8A7B63)),
-                  ),
-          ),
-          // Badge kuota di kiri atas
-          if (order.thumbBadge != null)
-            Positioned(
-              left: 0,
-              top: 0,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: darkGreen,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(12),
-                    bottomRight: Radius.circular(8),
-                  ),
-                ),
-                child: Text(
-                  order.thumbBadge!,
-                  style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-          // Centang di kanan bawah
-          if (order.thumbCheck)
-            Positioned(
-              right: 4,
-              bottom: 4,
-              child: Container(
-                padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(color: darkGreen, shape: BoxShape.circle),
-                child: const Icon(Icons.check, size: 12, color: Colors.white),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  // Info di samping foto: judul, progress (opsional), detail, lokasi
-  Widget _buildOrderInfo(_Order order) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Judul (dengan titik oranye jika sedang dalam perjalanan)
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (order.titleDot) ...[
-              Container(
-                width: 8,
-                height: 8,
-                margin: const EdgeInsets.only(top: 5, right: 6),
-                decoration: const BoxDecoration(color: Colors.orange, shape: BoxShape.circle),
-              ),
-            ],
-            Expanded(
-              child: Text(
-                order.title,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: darkGreen),
-              ),
-            ),
-          ],
-        ),
-
-        // Progress bar kuota (hanya untuk jenis patungan)
-        if (order.progress != null) ...[
-          const SizedBox(height: 6),
           Row(
             children: [
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: LinearProgressIndicator(
-                    value: order.progress!.clamp(0.0, 1.0),
-                    minHeight: 7,
-                    backgroundColor: Colors.grey.shade300,
-                    valueColor: AlwaysStoppedAnimation<Color>(darkGreen),
+                child: Text(
+                  order.orderNumber,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.grey.shade600,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.2,
                   ),
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                order.progressLabel ?? '',
-                style: const TextStyle(fontSize: 11, color: Colors.black54),
+              _buildStatusBadge(order),
+            ],
+          ),
+          const SizedBox(height: 13),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildProductImage(order),
+              const SizedBox(width: 12),
+              Expanded(child: _buildProductInformation(order)),
+            ],
+          ),
+          const SizedBox(height: 13),
+          Container(
+            padding: const EdgeInsets.all(11),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF6F8F5),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.storefront_outlined,
+                      size: 14,
+                      color: Colors.grey.shade600,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        order.sellerName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: _greenDark,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Total transaksi',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      _formatRupiah(order.totalAmount),
+                      style: const TextStyle(
+                        color: _greenDark,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _formatDate(order.createdAt),
+                  style: TextStyle(color: Colors.grey.shade500, fontSize: 10),
+                ),
+              ),
+              SizedBox(
+                height: 36,
+                child: ElevatedButton(
+                  onPressed: () => _openDetail(order),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _green,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Detail pesanan',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      const Icon(Icons.arrow_forward_rounded, size: 14),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
         ],
-        const SizedBox(height: 6),
+      ),
+    );
+  }
 
-        // Detail: sebagian teks dicetak tebal
-        Text.rich(
-          TextSpan(
-            text: order.detail,
-            style: const TextStyle(fontSize: 12, color: Colors.black87),
-            children: [
-              TextSpan(
-                text: order.detailBold,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+  Widget _buildStatusBadge(_Order order) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      decoration: BoxDecoration(
+        color: order.statusBackground,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        order.statusLabel,
+        style: TextStyle(
+          color: order.statusColor,
+          fontSize: 9,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProductImage(_Order order) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox(
+        width: 88,
+        height: 88,
+        child: order.imageUrl == null || order.imageUrl!.isEmpty
+            ? Container(
+                color: const Color(0xFFE9EEE7),
+                child: const Icon(Icons.pets_outlined, color: _green, size: 34),
+              )
+            : Image.network(
+                order.imageUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  color: const Color(0xFFE9EEE7),
+                  child: const Icon(Icons.pets_outlined, color: _green),
+                ),
               ),
-            ],
+      ),
+    );
+  }
+
+  Widget _buildProductInformation(_Order order) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          order.livestockName,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: _greenDark,
+            fontSize: 14,
+            fontWeight: FontWeight.w800,
           ),
         ),
-        const SizedBox(height: 6),
-
-        // Lokasi kandang
+        const SizedBox(height: 5),
+        Text(
+          '${order.breed} • ${order.weight}',
+          style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
+        ),
+        const SizedBox(height: 7),
         Row(
           children: [
-            Icon(Icons.storefront_outlined, size: 14, color: darkGreen),
-            const SizedBox(width: 4),
+            Icon(
+              Icons.location_on_outlined,
+              color: Colors.grey.shade500,
+              size: 13,
+            ),
+            const SizedBox(width: 3),
             Expanded(
               child: Text(
-                order.location,
+                order.sellerLocation,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, color: Colors.black54),
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 10),
               ),
             ),
           ],
+        ),
+        const SizedBox(height: 7),
+        Text(
+          order.progressDescription,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: order.statusColor,
+            fontSize: 10,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ],
     );
   }
 
-  // Kotak ringkasan: label + nominal, badge atau catatan di kanan
-  Widget _buildSummaryBox(_Order order) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: softBox,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                order.summaryLabel,
-                style: const TextStyle(fontSize: 11, color: Colors.black54),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                _formatRupiah(order.amount),
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: darkGreen),
-              ),
-            ],
-          ),
-          if (order.badgeText != null)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: const Color(0xFFD5EBD8),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (order.badgeIcon != null) ...[
-                    Icon(order.badgeIcon, size: 12, color: darkGreen),
-                    const SizedBox(width: 4),
-                  ],
-                  Text(
-                    order.badgeText!,
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: darkGreen),
-                  ),
-                ],
-              ),
-            )
-          else if (order.note != null)
-            Text(
-              order.note!,
-              textAlign: TextAlign.right,
-              style: const TextStyle(fontSize: 11, color: Colors.black54),
-            ),
-        ],
-      ),
+  // TODO(API): Ganti navigasi demo ini dengan halaman detail yang menerima order.id.
+  // Contoh: OrderDetailPage(orderId: order.id).
+  void _openDetail(_Order order) {
+    if (order.detailType == OrderDetailType.rawat) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const RawatTernakPage()),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const TrackingPage()),
     );
   }
-}
 
-// Halaman sementara, hapus jika halaman detail asli sudah dibuat
-class _DetailPlaceholderPage extends StatelessWidget {
-  final String trxId;
-  const _DetailPlaceholderPage({required this.trxId});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Detail $trxId")),
-      body: Center(child: Text("Halaman detail $trxId (belum dibuat)")),
+  String _formatRupiah(int value) {
+    final formatted = value.toString().replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (match) => '.',
     );
+    return 'Rp $formatted';
+  }
+
+  String _formatDate(DateTime date) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'Mei',
+      'Jun',
+      'Jul',
+      'Agu',
+      'Sep',
+      'Okt',
+      'Nov',
+      'Des',
+    ];
+    return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
 }

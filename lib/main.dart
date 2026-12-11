@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'main_screen.dart'; // Import MainScreen
+import 'app/main_screen.dart'; // Import MainScreen
 
 void main() {
   runApp(const MyApp());

@@ -226,7 +226,6 @@ class HomePage extends StatelessWidget {
                 ),
               ),
 
-              
               const SizedBox(height: 16),
 
               // --- LIST VERTIKAL (CARI KAMBING, DLL) ---
@@ -234,17 +233,36 @@ class HomePage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: Column(
                   children: [
-                    // Gunakan path aset lokal kamu di sini
-                    _buildListCard("Cari Kambing?", "resources/kambing 1.png"),
+                    _buildListCard(
+                      "Cari Kambing?",
+                      "Pilihan ideal untuk ibadah akikah maupun kurban individu.",
+                      "resources/kambing 1.png",
+                    ),
                     const SizedBox(height: 12),
-                    _buildListCard("Cari Domba?", "resources/domba 1.png"),
+
+                    _buildListCard(
+                      "Cari Domba?",
+                      "Temukan domba berkualitas untuk kebutuhan kurban.",
+                      "resources/domba 1.png",
+                    ),
                     const SizedBox(height: 12),
-                    _buildListCard("Cari Sapi?", "resources/sapi 1.png"),
+
+                    _buildListCard(
+                      "Cari Sapi?",
+                      "Pilihan sapi terbaik untuk kurban bersama keluarga.",
+                      "resources/sapi 1.png",
+                    ),
                     const SizedBox(height: 12),
-                    _buildListCard("Cari Kerbau?", "resources/kerbau 1.png"),
+
+                    _buildListCard(
+                      "Cari Kerbau?",
+                      "Temukan kerbau pilihan untuk kebutuhan ibadah kurban.",
+                      "resources/kerbau 1.png",
+                    ),
                   ],
                 ),
               ),
+
               const SizedBox(height: 30), // Spasi bawah
             ],
           ),
@@ -294,48 +312,76 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildListCard(String title, String imagePath) {
+  Widget _buildListCard(String title, String description, String imagePath) {
     return Container(
-      height: 80,
+      height: 70,
       decoration: BoxDecoration(
         color: darkGreen,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Row(
         children: [
-          // Gambar Kiri (Menempel Ujung)
-          ClipRRect(
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(16),
-            ),
-            child: Image.asset(
-              // <-- UBAH DARI Image.network KE Image.asset
-              imagePath,
-              width: 100,
-              height: 80,
-              fit: BoxFit.cover,
-            ),
-          ),
-          const SizedBox(width: 16),
-          // Judul
-          Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+          // Gambar sebelah kiri
+          // Gambar sebelah kiri
+          Padding(
+            padding: const EdgeInsets.only(left: 2),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Image.asset(
+                imagePath,
+                width: 120,
+                height: 84,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
-          const Spacer(),
-          // Icon Panah Kanan
-          Container(
-            margin: const EdgeInsets.only(right: 16),
-            padding: const EdgeInsets.all(6),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
+
+
+          // Judul dan deskripsi
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white70, fontSize: 9),
+                ),
+              ],
             ),
-            child: Icon(Icons.arrow_forward_ios, color: darkGreen, size: 12),
+          ),
+
+          // Icon sebelah kanan
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Transform.rotate(
+              angle: 0.785398,
+              child: Container(
+                width: 18,
+                height: 18,
+                color: Colors.white,
+                child: Transform.rotate(
+                  angle: -0.785398,
+                  child: Icon(
+                    Icons.arrow_forward_ios,
+                    color: darkGreen,
+                    size: 11,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
