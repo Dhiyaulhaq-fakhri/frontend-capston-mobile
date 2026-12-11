@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/detail_produk_page.dart';
+import 'package:frontend_capston/features/livestock/presentation/pages/detail_produk_page.dart';
 
 const Color primaryGreen = Color(0xFF006B3F);
 const Color darkGreen = Color(0xFF0F4C2C);

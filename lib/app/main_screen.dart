@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/catalog_page.dart';
-import 'package:frontend_capston/home_page.dart';
-import 'package:frontend_capston/menu_page.dart';
-import 'package:frontend_capston/pesanan_page.dart'; 
-import 'package:frontend_capston/profil_page.dart';
+import 'package:frontend_capston/features/marketplace/presentation/pages/catalog_page.dart';
+import 'package:frontend_capston/features/home/presentation/pages/home_page.dart';
+import 'package:frontend_capston/features/menu/presentation/pages/menu_page.dart';
+import 'package:frontend_capston/features/transactions/presentation/pages/pesanan_page.dart'; 
+import 'package:frontend_capston/features/profile/presentation/pages/profil_page.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

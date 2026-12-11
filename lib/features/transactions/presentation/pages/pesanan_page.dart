@@ -1,8 +1,8 @@
 // ignore_for_file: unnecessary_underscores
 
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/rawat_page.dart';
-import 'package:frontend_capston/tracking_page.dart';
+import 'package:frontend_capston/features/services/presentation/pages/rawat_page.dart';
+import 'package:frontend_capston/features/transactions/presentation/pages/tracking_page.dart';
 
 // Status ini mengikuti enum OrderStatus pada backend.
 // TODO(API): Saat integrasi, konversi nilai status dari JSON ke enum ini.

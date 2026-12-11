@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/chat_page.dart';
-import 'package:frontend_capston/checkout_page.dart';
-import 'package:frontend_capston/kandang_page.dart';
+import 'package:frontend_capston/features/marketplace/presentation/pages/chat_page.dart';
+import 'package:frontend_capston/features/transactions/presentation/pages/checkout_page.dart';
+import 'package:frontend_capston/features/livestock/presentation/pages/kandang_page.dart';
 // import 'kandang_page.dart'; // Nanti jika halaman kandang sudah ada
 // import 'chat_page.dart';    // Nanti jika halaman chat sudah ada
 

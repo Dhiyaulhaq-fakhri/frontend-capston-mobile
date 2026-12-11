@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'chat_page.dart'; // Import halaman chat yang tadi kita buat
+import '../../../marketplace/presentation/pages/chat_page.dart'; // Import halaman chat yang tadi kita buat
 
 class KandangPage extends StatefulWidget {
   const KandangPage({super.key});

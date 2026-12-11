@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/checkout_page.dart';
+import 'package:frontend_capston/features/transactions/presentation/pages/checkout_page.dart';
 
 class DetailHewanPage extends StatefulWidget {
   const DetailHewanPage({super.key});

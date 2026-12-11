@@ -4,7 +4,7 @@ import 'dart:async';
 import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:frontend_capston/buktitf_page.dart';
+import 'package:frontend_capston/features/transactions/presentation/pages/buktitf_page.dart';
 
 /// Payment gateway demo. Integrasi API/payment gateway dilakukan belakangan.
 class PaymentGatewayPage extends StatefulWidget {

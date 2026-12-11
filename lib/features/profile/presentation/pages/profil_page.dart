@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/kemitraan_page.dart';
-import 'package:frontend_capston/login_page.dart';
-import 'package:frontend_capston/tabungan_page.dart';
+import 'package:frontend_capston/features/services/presentation/pages/kemitraan_page.dart';
+import 'package:frontend_capston/features/auth/presentation/pages/login_page.dart';
+import 'package:frontend_capston/features/finance/presentation/pages/tabungan_page.dart';
 
 class ProfilPage extends StatefulWidget {
   const ProfilPage({super.key});

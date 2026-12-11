@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/catalog_page.dart';
-import 'package:frontend_capston/edukasi_page.dart';
-import 'package:frontend_capston/kalender_page.dart';
-import 'package:frontend_capston/kemitraan_page.dart';
-import 'package:frontend_capston/qurvest_page.dart';
-import 'package:frontend_capston/tabungan_page.dart';
-import 'package:frontend_capston/trendharga_page.dart';
+import 'package:frontend_capston/features/marketplace/presentation/pages/catalog_page.dart';
+import 'package:frontend_capston/features/information/presentation/pages/edukasi_page.dart';
+import 'package:frontend_capston/features/information/presentation/pages/kalender_page.dart';
+import 'package:frontend_capston/features/services/presentation/pages/kemitraan_page.dart';
+import 'package:frontend_capston/features/finance/presentation/pages/qurvest_page.dart';
+import 'package:frontend_capston/features/finance/presentation/pages/tabungan_page.dart';
+import 'package:frontend_capston/features/information/presentation/pages/trendharga_page.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});

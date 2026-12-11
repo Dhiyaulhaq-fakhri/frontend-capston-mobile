@@ -1,7 +1,7 @@
 // ignore_for_file: unnecessary_underscores, deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/payment_gateway.dart';
+import 'package:frontend_capston/features/transactions/presentation/pages/payment_gateway.dart';
 
 /// Halaman Checkout Akad & Pengiriman Qurban.
 /// Seluruh interaksi berjalan secara lokal (frontend demo), tanpa backend.
