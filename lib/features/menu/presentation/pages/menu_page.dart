@@ -3,8 +3,8 @@ import 'package:frontend_capston/features/marketplace/presentation/pages/catalog
 import 'package:frontend_capston/features/information/presentation/pages/edukasi_page.dart';
 import 'package:frontend_capston/features/information/presentation/pages/kalender_page.dart';
 import 'package:frontend_capston/features/services/presentation/pages/kemitraan_page.dart';
-import 'package:frontend_capston/features/finance/presentation/pages/qurvest_page.dart';
-import 'package:frontend_capston/features/finance/presentation/pages/tabungan_page.dart';
+import 'package:frontend_capston/features/pages/qurvest_page.dart';
+import 'package:frontend_capston/features/pages/tabungan_page.dart';
 import 'package:frontend_capston/features/information/presentation/pages/trendharga_page.dart';
 
 class MenuPage extends StatefulWidget {

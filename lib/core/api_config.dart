@@ -1,7 +1,6 @@
 class ApiConfig {
   // Base URL backend
-  static const String baseUrl =
-      'https://pp1ql7l7-3000.asse.devtunnels.ms';
+  static const String baseUrl = 'https://pp1ql7l7-3000.asse.devtunnels.ms';
 
   // Endpoint autentikasi
   static const String loginEndpoint = '/auth/login';
