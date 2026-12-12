@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:frontend_capston/core/api_config.dart';
-import 'package:frontend_capston/features/livestock/presentation/pages/detail_produk_page.dart';
+import 'package:frontend_capston/features/marketplace/presentation/pages/detail_hewan_page.dart';
 
 const Color primaryGreen = Color(0xFF006B3F);
 const Color darkGreen = Color(0xFF0F4C2C);
@@ -81,7 +81,7 @@ class Livestock {
     final imagePath = images.isNotEmpty
         ? images.first['url']?.toString()
         : null;
-        
+
     debugPrint('ID TERNAK: ${json['id']}');
     debugPrint('PATH GAMBAR: $imagePath');
     debugPrint('URL GAMBAR: ${resolveImageUrl(imagePath)}');
@@ -532,18 +532,6 @@ class _CatalogPageState extends State<CatalogPage> {
     return items;
   }
 
-  List<String> get _availableBreeds {
-    final source = _selectedType == 'Semua'
-        ? _livestock
-        : _livestock.where((e) => e.type == _selectedType);
-
-    return source
-        .map((e) => e.breed)
-        .where((breed) => breed != '-')
-        .toSet()
-        .toList();
-  }
-
   @override
   Widget build(BuildContext context) {
     final products = _filteredLivestock;
@@ -630,7 +618,8 @@ class _CatalogPageState extends State<CatalogPage> {
                   ),
                 ),
 
-              if (_loadError != null) _buildFallbackNotice(),
+              if (_loadError != null && _usingMockFallback)
+                _buildFallbackNotice(),
 
               const SizedBox(height: 16),
               _buildMarketPriceSection(),
@@ -1317,7 +1306,8 @@ class _CatalogPageState extends State<CatalogPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const DetailProdukPage(),
+                              builder: (_) =>
+                                  DetailProdukPage(livestockId: item.id),
                             ),
                           );
                         },
@@ -1550,7 +1540,7 @@ class _CatalogPageState extends State<CatalogPage> {
                           ),
                           const SizedBox(height: 7),
                           DropdownButtonFormField<String>(
-                            value: breeds.contains(breed) ? breed : null,
+                            initialValue: breeds.contains(breed) ? breed : null,
                             isExpanded: true,
                             decoration: InputDecoration(
                               hintText: 'Semua ras',
