@@ -4,17 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:frontend_capston/features/services/presentation/pages/rawat_page.dart';
 import 'package:frontend_capston/features/transactions/presentation/pages/tracking_page.dart';
 
-// Status ini mengikuti enum OrderStatus pada backend.
-// TODO(API): Saat integrasi, konversi nilai status dari JSON ke enum ini.
 enum OrderStatus { pending, paid, processing, shipped, completed, cancelled }
 
-// Filter tampilan disederhanakan untuk kebutuhan pembeli.
-// Beberapa status backend masuk ke satu kelompok filter.
 enum OrderFilter { semua, berlangsung, selesai, dibatalkan }
 
 enum OrderDetailType { tracking, rawat }
-
-// Model tampilan pesanan. Field disiapkan agar mudah dipetakan dari response API.
 class _Order {
   final int id;
   final String orderNumber;
@@ -55,10 +49,6 @@ class _Order {
     this.progress,
     this.detailType = OrderDetailType.tracking,
   });
-
-  // TODO(API): Buat factory _Order.fromJson(Map<String, dynamic> json)
-  // untuk memetakan response GET /orders/my ke model ini.
-
   bool get isOngoing =>
       status == OrderStatus.pending ||
       status == OrderStatus.paid ||
@@ -145,10 +135,6 @@ class _PesananPageState extends State<PesananPage> {
 
   OrderFilter _selectedFilter = OrderFilter.semua;
   String _searchQuery = '';
-
-  // PREVIEW MODE:
-  // Data lokal ini membuat halaman tetap bisa diuji sebelum backend tersedia.
-  // TODO(API): Ganti sumber _previewOrders dengan hasil OrderService.getMyOrders().
   final List<_Order> _previewOrders = [
     _Order(
       id: 1,
