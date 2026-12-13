@@ -668,6 +668,7 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
   }
 
   // Informasi peternak berasal dari relasi seller.
+
   Widget _buildSellerCard() {
     final seller = _seller;
 
@@ -699,6 +700,8 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
             ),
           ),
           const SizedBox(height: 12),
+
+          // Profil peternak
           Row(
             children: [
               Container(
@@ -782,6 +785,8 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
               ),
             ],
           ),
+
+          // Deskripsi peternak
           if (seller['description'] != null &&
               seller['description'].toString().isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -794,15 +799,18 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
               ),
             ),
           ],
+
           const SizedBox(height: 16),
+
+          // Tombol navigasi
           Row(
             children: [
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () {
-                    final farmerId = _seller['id']?.toString();
+                    final farmerId = seller['id'];
 
-                    if (farmerId == null || farmerId.isEmpty) {
+                    if (farmerId == null) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Data peternak tidak ditemukan'),
@@ -814,7 +822,8 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => KandangPage(farmerId: farmerId),
+                        builder: (context) =>
+                            KandangPage(farmerId: farmerId.toString()),
                       ),
                     );
                   },
@@ -836,9 +845,26 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () {
+                    final farmerId = seller['id'];
+
+                    if (farmerId == null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Data peternak tidak ditemukan'),
+                        ),
+                      );
+                      return;
+                    }
+
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const ChatPage()),
+                      MaterialPageRoute(
+                        builder: (context) => ChatPage(
+                          farmerId: int.parse(farmerId.toString()),
+                          storeName: storeName,
+                          livestock: _livestock ?? {},
+                        ),
+                      ),
                     );
                   },
                   icon: const Icon(Icons.chat_bubble_outline, size: 16),
@@ -872,7 +898,7 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

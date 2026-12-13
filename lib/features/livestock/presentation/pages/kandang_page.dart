@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -10,10 +9,7 @@ import '../../../marketplace/presentation/pages/chat_page.dart';
 class KandangPage extends StatefulWidget {
   final String farmerId;
 
-  const KandangPage({
-    super.key,
-    required this.farmerId,
-  });
+  const KandangPage({super.key, required this.farmerId});
 
   @override
   State<KandangPage> createState() => _KandangPageState();
@@ -146,8 +142,7 @@ class _KandangPageState extends State<KandangPage> {
         return type.contains('sapi');
       }
 
-      return type.contains('kambing') ||
-          type.contains('domba');
+      return type.contains('kambing') || type.contains('domba');
     }).toList();
   }
 
@@ -185,14 +180,11 @@ class _KandangPageState extends State<KandangPage> {
 
   @override
   Widget build(BuildContext context) {
-    final storeName =
-        _farmer['storeName']?.toString() ?? 'Kandang Peternak';
+    final storeName = _farmer['storeName']?.toString() ?? 'Kandang Peternak';
 
-    final rating =
-        _farmer['averageRating']?.toString() ?? '0.0';
+    final rating = _farmer['averageRating']?.toString() ?? '0.0';
 
-    final totalReviews =
-        _farmer['totalReviews']?.toString() ?? '0';
+    final totalReviews = _farmer['totalReviews']?.toString() ?? '0';
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -203,9 +195,7 @@ class _KandangPageState extends State<KandangPage> {
             Expanded(
               child: _isLoading
                   ? Center(
-                      child: CircularProgressIndicator(
-                        color: primaryGreen,
-                      ),
+                      child: CircularProgressIndicator(color: primaryGreen),
                     )
                   : RefreshIndicator(
                       color: primaryGreen,
@@ -213,13 +203,8 @@ class _KandangPageState extends State<KandangPage> {
                       child: ListView(
                         padding: const EdgeInsets.only(bottom: 24),
                         children: [
-                          _buildProfile(
-                            storeName,
-                            rating,
-                            totalReviews,
-                          ),
-                          if (_usingMockData)
-                            _buildMockNotice(),
+                          _buildProfile(storeName, rating, totalReviews),
+                          if (_usingMockData) _buildMockNotice(),
                           _buildFilterSection(),
                           _buildProductSection(),
                         ],
@@ -229,13 +214,14 @@ class _KandangPageState extends State<KandangPage> {
           ],
         ),
       ),
+
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
+              color: Colors.black.withOpacity(0.05),
               blurRadius: 10,
               offset: const Offset(0, -4),
             ),
@@ -244,17 +230,29 @@ class _KandangPageState extends State<KandangPage> {
         child: SafeArea(
           child: OutlinedButton.icon(
             onPressed: () {
+              final farmerId = int.tryParse(widget.farmerId);
+
+              if (farmerId == null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('ID peternak tidak valid')),
+                );
+                return;
+              }
+
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => const ChatPage(),
+                  builder: (context) => ChatPage(
+                    farmerId: farmerId,
+                    storeName: _farmer['storeName']?.toString() ?? 'Peternak',
+                    livestock: _livestock.isNotEmpty
+                        ? _livestock.first
+                        : <String, dynamic>{},
+                  ),
                 ),
               );
             },
-            icon: Icon(
-              Icons.chat_bubble_outline,
-              color: primaryGreen,
-            ),
+            icon: Icon(Icons.chat_bubble_outline, color: primaryGreen),
             label: Text(
               'Chat Penjual',
               style: TextStyle(
@@ -278,10 +276,7 @@ class _KandangPageState extends State<KandangPage> {
   Widget _buildAppBar(String title) {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 14,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
           IconButton(
@@ -292,29 +287,19 @@ class _KandangPageState extends State<KandangPage> {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
             ),
           ),
           IconButton(
             onPressed: _loadKandang,
-            icon: Icon(
-              Icons.refresh,
-              color: primaryGreen,
-            ),
+            icon: Icon(Icons.refresh, color: primaryGreen),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildProfile(
-    String storeName,
-    String rating,
-    String totalReviews,
-  ) {
+  Widget _buildProfile(String storeName, String rating, String totalReviews) {
     final description =
         _farmer['description']?.toString() ??
         'Informasi peternakan dan koleksi hewan ternak.';
@@ -327,7 +312,7 @@ class _KandangPageState extends State<KandangPage> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
+            color: Colors.black.withOpacity(0.04),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -341,11 +326,7 @@ class _KandangPageState extends State<KandangPage> {
               CircleAvatar(
                 radius: 30,
                 backgroundColor: lightGreen,
-                child: Icon(
-                  Icons.agriculture,
-                  color: primaryGreen,
-                  size: 32,
-                ),
+                child: Icon(Icons.agriculture, color: primaryGreen, size: 32),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -394,17 +375,15 @@ class _KandangPageState extends State<KandangPage> {
           const SizedBox(height: 18),
           Row(
             children: [
-              _buildStat(
-                _livestock.length.toString(),
-                'Total Ternak',
-              ),
+              _buildStat(_livestock.length.toString(), 'Total Ternak'),
               _buildStat(
                 _livestock
-                    .where((e) =>
-                        (e['type'] ?? '')
-                            .toString()
-                            .toLowerCase()
-                            .contains('sapi'))
+                    .where(
+                      (e) => (e['type'] ?? '')
+                          .toString()
+                          .toLowerCase()
+                          .contains('sapi'),
+                    )
                     .length
                     .toString(),
                 'Sapi',
@@ -412,12 +391,9 @@ class _KandangPageState extends State<KandangPage> {
               _buildStat(
                 _livestock
                     .where((e) {
-                      final type = (e['type'] ?? '')
-                          .toString()
-                          .toLowerCase();
+                      final type = (e['type'] ?? '').toString().toLowerCase();
 
-                      return type.contains('kambing') ||
-                          type.contains('domba');
+                      return type.contains('kambing') || type.contains('domba');
                     })
                     .length
                     .toString(),
@@ -446,10 +422,7 @@ class _KandangPageState extends State<KandangPage> {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.grey,
-              fontSize: 11,
-            ),
+            style: const TextStyle(color: Colors.grey, fontSize: 11),
           ),
         ],
       ),
@@ -466,11 +439,7 @@ class _KandangPageState extends State<KandangPage> {
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.info_outline,
-            color: Colors.orange.shade800,
-            size: 20,
-          ),
+          Icon(Icons.info_outline, color: Colors.orange.shade800, size: 20),
           const SizedBox(width: 8),
           const Expanded(
             child: Text(
@@ -484,11 +453,7 @@ class _KandangPageState extends State<KandangPage> {
   }
 
   Widget _buildFilterSection() {
-    final filters = [
-      'Semua',
-      'Sapi',
-      'Kambing & Domba',
-    ];
+    final filters = ['Semua', 'Sapi', 'Kambing & Domba'];
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -497,10 +462,7 @@ class _KandangPageState extends State<KandangPage> {
         children: [
           const Text(
             'Koleksi Ternak',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 17,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
           ),
           const SizedBox(height: 12),
           SingleChildScrollView(
@@ -522,22 +484,16 @@ class _KandangPageState extends State<KandangPage> {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: selected
-                          ? primaryGreen
-                          : Colors.white,
+                      color: selected ? primaryGreen : Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: selected
-                            ? primaryGreen
-                            : Colors.grey.shade300,
+                        color: selected ? primaryGreen : Colors.grey.shade300,
                       ),
                     ),
                     child: Text(
                       filters[index],
                       style: TextStyle(
-                        color: selected
-                            ? Colors.white
-                            : Colors.black87,
+                        color: selected ? Colors.white : Colors.black87,
                         fontSize: 12,
                         fontWeight: selected
                             ? FontWeight.bold
@@ -583,8 +539,7 @@ class _KandangPageState extends State<KandangPage> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: products.length,
-        gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
@@ -622,8 +577,7 @@ class _KandangPageState extends State<KandangPage> {
                     ? Image.network(
                         imageUrl,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
-                            _imagePlaceholder(),
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(),
                       )
                     : _imagePlaceholder(),
                 Positioned(
@@ -640,10 +594,7 @@ class _KandangPageState extends State<KandangPage> {
                     ),
                     child: Text(
                       '$weight kg',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 10),
                     ),
                   ),
                 ),
@@ -680,10 +631,7 @@ class _KandangPageState extends State<KandangPage> {
                   const SizedBox(height: 5),
                   Text(
                     item['breed']?.toString() ?? '',
-                    style: const TextStyle(
-                      color: Colors.grey,
-                      fontSize: 11,
-                    ),
+                    style: const TextStyle(color: Colors.grey, fontSize: 11),
                   ),
                 ],
               ),
@@ -697,11 +645,7 @@ class _KandangPageState extends State<KandangPage> {
   Widget _imagePlaceholder() {
     return Container(
       color: lightGreen,
-      child: Icon(
-        Icons.pets,
-        color: primaryGreen,
-        size: 40,
-      ),
+      child: Icon(Icons.pets, color: primaryGreen, size: 40),
     );
   }
 }
