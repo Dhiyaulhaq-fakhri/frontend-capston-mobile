@@ -11,10 +11,7 @@ import 'package:frontend_capston/features/livestock/presentation/pages/kandang_p
 class DetailProdukPage extends StatefulWidget {
   final int livestockId;
 
-  const DetailProdukPage({
-    super.key,
-    required this.livestockId,
-  });
+  const DetailProdukPage({super.key, required this.livestockId});
 
   @override
   State<DetailProdukPage> createState() => _DetailProdukPageState();
@@ -803,10 +800,21 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () {
+                    final farmerId = _seller['id']?.toString();
+
+                    if (farmerId == null || farmerId.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Data peternak tidak ditemukan'),
+                        ),
+                      );
+                      return;
+                    }
+
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const KandangPage(),
+                        builder: (context) => KandangPage(farmerId: farmerId),
                       ),
                     );
                   },

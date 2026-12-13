@@ -1,66 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:frontend_capston/features/notification/data/notification_store.dart';
+import 'package:frontend_capston/services/calendar_notification_service.dart';
 
-/// Kategori notifikasi yang ditampilkan pada tab.
-enum NotificationCategory { transaksi, promo, infoIbadah }
-
-/// Jenis aksi saat notifikasi dibuka.
-/// Transaksi langsung menuju halaman detail pesanan, bukan halaman detail notifikasi.
-enum NotificationAction { orderDetail, information }
-
-class AppNotification {
-  final String id;
-  final NotificationCategory category;
-  final NotificationAction action;
-  final String title;
-  final String message;
-  final String timeLabel;
-  final DateTime createdAt;
-  final IconData icon;
-  final Color iconColor;
-  final Color iconBackground;
-  final int? orderId;
-  final String? orderNumber;
-  final bool isRead;
-
-  const AppNotification({
-    required this.id,
-    required this.category,
-    required this.action,
-    required this.title,
-    required this.message,
-    required this.timeLabel,
-    required this.createdAt,
-    required this.icon,
-    required this.iconColor,
-    required this.iconBackground,
-    this.orderId,
-    this.orderNumber,
-    this.isRead = false,
-  });
-
-  AppNotification copyWith({bool? isRead}) {
-    return AppNotification(
-      id: id,
-      category: category,
-      action: action,
-      title: title,
-      message: message,
-      timeLabel: timeLabel,
-      createdAt: createdAt,
-      icon: icon,
-      iconColor: iconColor,
-      iconBackground: iconBackground,
-      orderId: orderId,
-      orderNumber: orderNumber,
-      isRead: isRead ?? this.isRead,
-    );
-  }
-}
-
-enum NotificationFilter { semua, transaksi, promo, infoIbadah }
-
-/// `onOpenOrder` dihubungkan dari halaman ini ke halaman detail pesanan yang sudah ada.
-/// Kirim `orderId` agar halaman detail mengambil pesanan yang benar dari backend.
 class NotifikasiPage extends StatefulWidget {
   final ValueChanged<int>? onOpenOrder;
 
@@ -72,13 +15,14 @@ class NotifikasiPage extends StatefulWidget {
   @override
   State<NotifikasiPage> createState() => _NotifikasiPageState();
 }
-
-class _NotifikasiPageState extends State<NotifikasiPage> {
+class _NotifikasiPageState extends State<NotifikasiPage> with WidgetsBindingObserver {
   static const Color _green = Color(0xFF175C3B);
   static const Color _dark = Color(0xFF202A25);
   static const Color _background = Color(0xFFF7F8FC);
 
   NotificationFilter _selectedFilter = NotificationFilter.semua;
+  Timer? _refreshTimer;
+  bool _isLoadingNotifications = false;
 
   // PREVIEW MODE: contoh data lokal agar halaman dapat diuji sebelum backend siap.
   // TODO(API): Ganti data awal ini dengan hasil NotificationService.getNotifications().
@@ -88,8 +32,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       category: NotificationCategory.transaksi,
       action: NotificationAction.orderDetail,
       title: 'Driver Menuju Lokasi Anda',
-      message:
-          'Pesanan #ORD-99214-QRN (Sapi Simental 420 kg) sedang dikirim oleh Pak Asep Mulyana. Siapkan QR Scan saat tiba.',
+      message: 'Pesanan #ORD-99214-QRN (Sapi Simental 420 kg) sedang dikirim oleh Pak Asep Mulyana. Siapkan QR Scan saat tiba.',
       timeLabel: '10 menit yang lalu',
       createdAt: DateTime(2026, 12, 11, 13, 20),
       icon: Icons.local_shipping_outlined,
@@ -103,8 +46,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       category: NotificationCategory.promo,
       action: NotificationAction.information,
       title: 'Promo Early-Bird Kurban 2025!',
-      message:
-          'Dapatkan diskon hingga Rp500.000 untuk pemesanan Sapi Patungan 1/7 sebelum akhir bulan.',
+      message: 'Dapatkan diskon hingga Rp500.000 untuk pemesanan Sapi Patungan 1/7 sebelum akhir bulan.',
       timeLabel: '2 jam yang lalu',
       createdAt: DateTime(2026, 12, 11, 11, 35),
       icon: Icons.sell_outlined,
@@ -116,8 +58,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       category: NotificationCategory.transaksi,
       action: NotificationAction.information,
       title: 'Pesan Baru dari Berkah Farm Jonggol',
-      message:
-          'H. Ridwan mengirimkan penawaran resmi khusus dan dokumen SKKH terbaru untuk Anda.',
+      message: 'H. Ridwan mengirimkan penawaran resmi khusus dan dokumen SKKH terbaru untuk Anda.',
       timeLabel: '4 jam yang lalu',
       createdAt: DateTime(2026, 12, 11, 9, 30),
       icon: Icons.chat_bubble_outline,
@@ -129,8 +70,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       category: NotificationCategory.transaksi,
       action: NotificationAction.orderDetail,
       title: 'Pembayaran Berhasil Diverifikasi',
-      message:
-          'Akad & pembayaran sebesar Rp3.200.000 untuk Slot 06 Kelompok Sapi #04 telah lunas. E-Sertifikat siap diunduh.',
+      message: 'Akad & pembayaran sebesar Rp3.200.000 untuk Slot 06 Kelompok Sapi #04 telah lunas. E-Sertifikat siap diunduh.',
       timeLabel: 'Kemarin, 14:30 WIB',
       createdAt: DateTime(2026, 12, 10, 14, 30),
       icon: Icons.check_circle_outline,
@@ -145,8 +85,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       category: NotificationCategory.infoIbadah,
       action: NotificationAction.information,
       title: 'Pengingat Tabungan Kurban',
-      message:
-          'Setoran rutin bulanan Tabungan Kurban Digital Anda dijadwalkan besok sebesar Rp500.000.',
+      message: 'Setoran rutin bulanan Tabungan Kurban Digital Anda dijadwalkan besok sebesar Rp500.000.',
       timeLabel: 'Kemarin, 09:00 WIB',
       createdAt: DateTime(2026, 12, 10, 9),
       icon: Icons.event_note_outlined,
@@ -159,8 +98,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       category: NotificationCategory.infoIbadah,
       action: NotificationAction.information,
       title: 'Laporan Mingguan QRvest',
-      message:
-          'Bobot kambing Etawa pada portofolio investasi Anda naik +1,8 kg minggu ini. Kondisi sehat.',
+      message: 'Bobot kambing Etawa pada portofolio investasi Anda naik +1,8 kg minggu ini. Kondisi sehat.',
       timeLabel: '2 hari yang lalu',
       createdAt: DateTime(2026, 12, 9, 8),
       icon: Icons.trending_up_rounded,
@@ -169,6 +107,113 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       isRead: true,
     ),
   ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    NotificationStore.instance.addListener(_onCalendarReminderChanged);
+    _loadNotifications();
+
+    // Memeriksa reminder yang baru jatuh tempo selama aplikasi terbuka.
+    _refreshTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      _loadNotifications();
+    });
+  }
+
+  Future<void> _loadNotifications() async {
+    if (_isLoadingNotifications) return;
+    _isLoadingNotifications = true;
+
+    try {
+      final rows = await CalendarNotificationService.getNotifications();
+      final remoteItems = rows.map(_notificationFromJson).toList();
+      if (!mounted) return;
+
+      setState(() {
+        _notifications
+          ..clear()
+          ..addAll(remoteItems);
+      });
+    } catch (e) {
+      // Jika backend belum dapat dijangkau, data preview yang sudah ada tetap tampil.
+      debugPrint('Gagal memuat notifikasi backend: $e');
+    } finally {
+      _isLoadingNotifications = false;
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _loadNotifications();
+    }
+  }
+
+  AppNotification _notificationFromJson(Map<String, dynamic> json) {
+    final categoryValue = (json['category'] ?? 'infoIbadah').toString();
+    final actionValue = (json['action'] ?? 'information').toString();
+    final category = switch (categoryValue) {
+      'transaksi' => NotificationCategory.transaksi,
+      'promo' => NotificationCategory.promo,
+      _ => NotificationCategory.infoIbadah,
+    };
+    final action = actionValue == 'orderDetail'
+        ? NotificationAction.orderDetail
+        : NotificationAction.information;
+    final createdAt = DateTime.tryParse(
+          (json['scheduledAt'] ?? json['createdAt'] ?? '').toString(),
+        )?.toLocal() ?? DateTime.now();
+
+    final IconData icon = category == NotificationCategory.transaksi
+        ? Icons.receipt_long_outlined
+        : category == NotificationCategory.promo
+            ? Icons.sell_outlined
+            : Icons.event_note_outlined;
+    final Color iconColor = category == NotificationCategory.promo
+        ? const Color(0xFF8A4B12)
+        : _green;
+
+    return AppNotification(
+      id: (json['id'] ?? '').toString(),
+      category: category,
+      action: action,
+      title: (json['title'] ?? 'Notifikasi').toString(),
+      message: (json['message'] ?? '').toString(),
+      timeLabel: _formatTimeLabel(createdAt),
+      createdAt: createdAt,
+      icon: icon,
+      iconColor: iconColor,
+      iconBackground: category == NotificationCategory.promo
+          ? const Color(0xFFFFE5C7)
+          : const Color(0xFFDDF4E5),
+      orderId: json['orderId'] is num ? (json['orderId'] as num).toInt() : null,
+      orderNumber: json['orderNumber']?.toString(),
+      isRead: json['isRead'] == true,
+    );
+  }
+
+  String _formatTimeLabel(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(date.year, date.month, date.day);
+    final difference = today.difference(day).inDays;
+    final time = '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
+    if (difference == 0) return 'Hari ini, $time';
+    if (difference == 1) return 'Kemarin, $time';
+    return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}, $time';
+  }
+
+  void _onCalendarReminderChanged() {
+    if (mounted) _loadNotifications();
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    NotificationStore.instance.removeListener(_onCalendarReminderChanged);
+    super.dispose();
+  }
 
   List<AppNotification> get _visibleNotifications {
     final filtered = _notifications.where((item) {
@@ -182,8 +227,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
         case NotificationFilter.infoIbadah:
           return item.category == NotificationCategory.infoIbadah;
       }
-    }).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    }).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return filtered;
   }
 
@@ -196,7 +240,9 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       }
     });
     _showMessage('Semua notifikasi ditandai sudah dibaca.');
-    // TODO(API): Panggil PATCH /notifications/read-all.
+    CalendarNotificationService.markAllAsRead().catchError((e) {
+      debugPrint('Gagal memperbarui status notifikasi: $e');
+    });
   }
 
   void _markAsRead(String id) {
@@ -206,7 +252,11 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
     setState(() {
       _notifications[index] = _notifications[index].copyWith(isRead: true);
     });
-    // TODO(API): Panggil PATCH /notifications/:id/read.
+    if (int.tryParse(id) != null) {
+      CalendarNotificationService.markAsRead(id).catchError((e) {
+        debugPrint('Gagal menandai notifikasi dibaca: $e');
+      });
+    }
   }
 
   void _deleteNotification(String id) {
@@ -219,18 +269,28 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text('Notifikasi dihapus.'),
-        action: SnackBarAction(
-          label: 'Urungkan',
-          onPressed: () {
-            setState(() => _notifications.insert(
-                  index.clamp(0, _notifications.length).toInt(),
-                  removed,
-                ));
-          },
-        ),
+        // Data preview dapat diurungkan secara lokal. Penghapusan server
+        // bersifat permanen karena endpoint backend belum menyediakan restore.
+        action: int.tryParse(id) == null
+            ? SnackBarAction(
+                label: 'Urungkan',
+                onPressed: () {
+                  setState(
+                    () => _notifications.insert(
+                      index.clamp(0, _notifications.length).toInt(),
+                      removed,
+                    ),
+                  );
+                },
+              )
+            : null,
       ),
     );
-    // TODO(API): Panggil DELETE /notifications/:id.
+    if (int.tryParse(id) != null) {
+      CalendarNotificationService.deleteNotification(id).catchError((e) {
+        debugPrint('Gagal menghapus notifikasi: $e');
+      });
+    }
   }
 
   Future<void> _deleteAllNotifications() async {
@@ -240,9 +300,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Hapus semua notifikasi?'),
-        content: const Text(
-          'Semua notifikasi akan dihapus dari daftar ini.',
-        ),
+        content: const Text('Semua notifikasi akan dihapus dari daftar ini.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -260,7 +318,9 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
     if (confirmed != true || !mounted) return;
     setState(_notifications.clear);
     _showMessage('Semua notifikasi berhasil dihapus.');
-    // TODO(API): Panggil DELETE /notifications untuk akun pengguna aktif.
+    CalendarNotificationService.deleteAllNotifications().catchError((e) {
+      debugPrint('Gagal menghapus seluruh notifikasi: $e');
+    });
   }
 
   void _openNotification(AppNotification item) {
@@ -339,10 +399,7 @@ class _NotifikasiPageState extends State<NotifikasiPage> {
               if (value == 'delete') _deleteAllNotifications();
             },
             itemBuilder: (_) => const [
-              PopupMenuItem(
-                value: 'read',
-                child: Text('Tandai semua dibaca'),
-              ),
+              PopupMenuItem(value: 'read', child: Text('Tandai semua dibaca')),
               PopupMenuItem(
                 value: 'delete',
                 child: Text('Hapus semua notifikasi'),
