@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_underscores, deprecated_member_use
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -23,6 +25,7 @@ class _KandangPageState extends State<KandangPage> {
   int _selectedFilterIndex = 0;
   bool _isLoading = true;
   bool _usingMockData = false;
+  // ignore: unused_field
   String? _errorMessage;
 
   List<Map<String, dynamic>> _livestock = [];
