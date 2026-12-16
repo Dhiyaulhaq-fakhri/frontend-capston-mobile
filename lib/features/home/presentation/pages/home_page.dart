@@ -6,8 +6,8 @@ import 'package:frontend_capston/features/pages/qurvest_page.dart';
 import 'package:frontend_capston/features/information/presentation/pages/trendharga_page.dart';
 import 'package:frontend_capston/services/auth_service.dart';
 import 'package:frontend_capston/features/notification/presentation/pages/notifikasi_page.dart';
-
-import 'dart:async';
+import 'package:frontend_capston/core/auth_guard.dart';
+import 'package:frontend_capston/features/marketplace/presentation/pages/catalog_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -18,6 +18,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   String _userName = 'Pengguna';
+  bool _isLoggedIn = false;
+
+  final Color primaryGreen = const Color(0xFF006B3F);
+  final Color lightGreen = const Color(0xFFC8F5D2);
+  final Color darkGreen = const Color(0xFF003822);
 
   @override
   void initState() {
@@ -25,29 +30,50 @@ class _HomePageState extends State<HomePage> {
     _loadLoggedInUser();
   }
 
-  // Mengambil nama pengguna yang disimpan saat login.
+  // Memeriksa status login dan mengambil nama pengguna.
   Future<void> _loadLoggedInUser() async {
-    // TODO(API): Jika profil nanti diambil dari endpoint /users/me,
-    // perbarui sumber data nama pengguna di fungsi ini.
     final user = await AuthService.getUser();
+
     if (!mounted) return;
 
     setState(() {
+      _isLoggedIn = user != null;
+
       final name = user?['name']?.toString().trim();
-      _userName = (name == null || name.isEmpty) ? 'Pengguna' : name;
+
+      _userName = (_isLoggedIn && name != null && name.isNotEmpty)
+          ? name
+          : 'Pengguna';
     });
   }
 
+  // Membuka halaman login.
+  Future<void> _openLogin() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginPage()),
+    );
+
+    if (!mounted) return;
+
+    await _loadLoggedInUser();
+  }
+
+  // Membuka notifikasi hanya jika pengguna sudah login.
   Future<void> _openNotifications() async {
+    final allowed = await AuthGuard.requireLogin(context);
+
+    if (!allowed || !mounted) return;
+
     await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => NotifikasiPage(
           onOpenOrder: (orderId) {
-            // TODO(NAV): Ganti dengan navigasi ke halaman detail pesanan
-            // setelah OrderDetailPage tersedia dan menerima orderId.
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Detail pesanan ID $orderId belum dihubungkan.')),
+              SnackBar(
+                content: Text('Detail pesanan ID $orderId belum dihubungkan.'),
+              ),
             );
           },
         ),
@@ -55,19 +81,24 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // Logout dan kembali menggunakan Home sebagai tamu.
   Future<void> _logout() async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Keluar dari akun?'),
-        content: const Text('Kamu harus login kembali untuk menggunakan aplikasi.'),
+        content: const Text(
+          'Kamu harus login kembali untuk menggunakan fitur akun.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
             child: const Text('Batal'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Color(0xFF006B3F)),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF006B3F),
+            ),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text('Keluar'),
           ),
@@ -78,20 +109,25 @@ class _HomePageState extends State<HomePage> {
     if (confirmed != true || !mounted) return;
 
     await AuthService.logout();
+
     if (!mounted) return;
 
-    Navigator.pushAndRemoveUntil(
+    setState(() {
+      _isLoggedIn = false;
+      _userName = 'Pengguna';
+    });
+
+    ScaffoldMessenger.of(
       context,
-      MaterialPageRoute(builder: (_) => const LoginPage()),
-      (route) => false,
-    );
+    ).showSnackBar(const SnackBar(content: Text('Berhasil keluar dari akun.')));
   }
 
-  final Color primaryGreen = const Color(0xFF006B3F); // Hijau Terang
-  final Color lightGreen = const Color(
-    0xFFC8F5D2,
-  ); // Hijau Muda untuk background
-  final Color darkGreen = const Color(0xFF003822); // Hijau Tua untuk list
+  void _openCatalog(String type) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => CatalogPage(initialType: type)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +138,7 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // --- HEADER (HIJAU) ---
+              // HEADER
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -114,7 +150,6 @@ class _HomePageState extends State<HomePage> {
                 ),
                 child: Column(
                   children: [
-                    // 1. Profil, Notifikasi, dan Logout
                     Row(
                       children: [
                         ClipOval(
@@ -129,14 +164,19 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
                         ),
+
                         const SizedBox(width: 12),
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
                                 'Selamat Datang',
-                                style: TextStyle(color: Colors.white70, fontSize: 12),
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 12,
+                                ),
                               ),
                               Text(
                                 _userName,
@@ -151,32 +191,41 @@ class _HomePageState extends State<HomePage> {
                             ],
                           ),
                         ),
+
+                        // NOTIFIKASI - TETAP TAMPIL
                         IconButton(
                           tooltip: 'Notifikasi',
                           onPressed: _openNotifications,
-                          icon: const Icon(Icons.notifications_none_rounded, color: Colors.white),
+                          icon: const Icon(
+                            Icons.notifications_none_rounded,
+                            color: Colors.white,
+                          ),
                         ),
+
+                        // LOGIN / LOGOUT SESUAI STATUS AKUN
                         IconButton(
-                          tooltip: 'Keluar',
-                          onPressed: _logout,
-                          icon: const Icon(Icons.logout_rounded, color: Colors.white),
+                          tooltip: _isLoggedIn ? 'Keluar' : 'Login',
+                          onPressed: _isLoggedIn ? _logout : _openLogin,
+                          icon: Icon(
+                            _isLoggedIn
+                                ? Icons.logout_rounded
+                                : Icons.login_rounded,
+                            color: Colors.white,
+                          ),
                         ),
                       ],
                     ),
 
-                    // --- UBAH ANGKA DI SINI ---
-                    // Dari 20 menjadi 30 atau 40 agar jaraknya lebih lega
                     const SizedBox(height: 32),
-                    // --------------------------
 
-                    // 2. Banner Promo
+                    // BANNER PROMO
                     Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.1),
+                            color: Colors.black.withOpacity(0.1),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           ),
@@ -185,8 +234,8 @@ class _HomePageState extends State<HomePage> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
                         child: Image.asset(
-                          'resources/Iklan 4.jpg', // Sesuaikan path
-                          fit: BoxFit.fitWidth, // <-- Kunci utamanya di sini
+                          'resources/Iklan 4.jpg',
+                          fit: BoxFit.fitWidth,
                         ),
                       ),
                     ),
@@ -198,42 +247,25 @@ class _HomePageState extends State<HomePage> {
 
               _buildCountdownCard(),
 
-              // --- SEARCH BAR ---
+              // MENU ICON
               Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const TextField(
-                    decoration: InputDecoration(
-                      hintText: "Cari hewan Qurban yang anda inginkan?",
-                      hintStyle: TextStyle(fontSize: 13, color: Colors.grey),
-                      prefixIcon: Icon(Icons.search, color: Colors.grey),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: 14),
-                    ),
-                  ),
-                ),
-              ),
-
-              // --- MENU ICON (QURVEST, EDUKASI, DLL) ---
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    // Tambahkan context di awal
                     _buildMenuIcon(
                       context,
                       Icons.trending_up,
-                      "Qurvest",
-                      onTap: () {
+                      'Qurvest',
+                      onTap: () async {
+                        final allowed = await AuthGuard.requireLogin(context);
+
+                        if (!allowed || !context.mounted) return;
+
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const QurvestPage(),
+                            builder: (_) => const QurvestPage(),
                           ),
                         );
                       },
@@ -242,12 +274,12 @@ class _HomePageState extends State<HomePage> {
                     _buildMenuIcon(
                       context,
                       Icons.menu_book,
-                      "Edukasi",
+                      'Edukasi',
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const EdukasiPage(),
+                            builder: (_) => const EdukasiPage(),
                           ),
                         );
                       },
@@ -256,26 +288,26 @@ class _HomePageState extends State<HomePage> {
                     _buildMenuIcon(
                       context,
                       Icons.calendar_month,
-                      "Kalender",
+                      'Kalender',
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const KalenderPage(),
+                            builder: (_) => const KalenderPage(),
                           ),
                         );
                       },
                     ),
 
                     _buildMenuIcon(
-                      context, // <-- Tambahkan context di sini juga
+                      context,
                       Icons.monetization_on,
-                      "Trendharga",
+                      'Trendharga',
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const TrendhargaPage(),
+                            builder: (_) => const TrendhargaPage(),
                           ),
                         );
                       },
@@ -284,44 +316,93 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
 
-              // --- LIST VERTIKAL (CARI KAMBING, DLL) ---
+              // PILIH HEWAN
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
                   children: [
-                    _buildListCard(
-                      "Cari Kambing?",
-                      "Pilihan ideal untuk ibadah akikah maupun kurban individu.",
-                      "resources/kambing 1.png",
+                    Container(
+                      width: 5,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        color: primaryGreen,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                     ),
-                    const SizedBox(height: 12),
-
-                    _buildListCard(
-                      "Cari Domba?",
-                      "Temukan domba berkualitas untuk kebutuhan kurban.",
-                      "resources/domba 1.png",
-                    ),
-                    const SizedBox(height: 12),
-
-                    _buildListCard(
-                      "Cari Sapi?",
-                      "Pilihan sapi terbaik untuk kurban bersama keluarga.",
-                      "resources/sapi 1.png",
-                    ),
-                    const SizedBox(height: 12),
-
-                    _buildListCard(
-                      "Cari Kerbau?",
-                      "Temukan kerbau pilihan untuk kebutuhan ibadah kurban.",
-                      "resources/kerbau 1.png",
+                    const SizedBox(width: 9),
+                    const Text(
+                      'Temukan Hewan Qurban',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF173D2C),
+                      ),
                     ),
                   ],
                 ),
               ),
 
-              const SizedBox(height: 30), // Spasi bawah
+              const SizedBox(height: 5),
+
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  'Pilih jenis hewan yang ingin Anda cari.',
+                  style: TextStyle(fontSize: 12, color: Colors.black54),
+                ),
+              ),
+
+              const SizedBox(height: 14),
+
+              // GRID CARD HEWAN
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 1.48,
+                  children: [
+                    _buildAnimalCard(
+                      title: 'Kambing',
+                      description: 'Pilihan ideal untuk kurban individu.',
+                      imagePath: 'resources/kambing 1.png',
+                      icon: Icons.pets,
+                      onTap: () => _openCatalog('Kambing'),
+                    ),
+
+                    _buildAnimalCard(
+                      title: 'Domba',
+                      description: 'Domba berkualitas untuk ibadah kurban.',
+                      imagePath: 'resources/domba 1.png',
+                      icon: Icons.pets,
+                      onTap: () => _openCatalog('Domba'),
+                    ),
+
+                    _buildAnimalCard(
+                      title: 'Sapi',
+                      description: 'Pilihan sapi untuk kurban bersama.',
+                      imagePath: 'resources/sapi 1.png',
+                      icon: Icons.agriculture,
+                      onTap: () => _openCatalog('Sapi'),
+                    ),
+
+                    _buildAnimalCard(
+                      title: 'Kerbau',
+                      description: 'Temukan kerbau pilihan untuk kurban.',
+                      imagePath: 'resources/kerbau 1.png',
+                      icon: Icons.agriculture,
+                      onTap: () => _openCatalog('Kerbau'),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 28),
             ],
           ),
         ),
@@ -329,8 +410,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // --- WIDGET CUSTOM ---
-
+  // MENU ICON
   Widget _buildMenuIcon(
     BuildContext context,
     IconData icon,
@@ -341,9 +421,8 @@ class _HomePageState extends State<HomePage> {
       onTap:
           onTap ??
           () {
-            // Sekarang 'context' sudah dikenali
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text("Fitur $label segera hadir!")),
+              SnackBar(content: Text('Fitur $label segera hadir!')),
             );
           },
       child: Column(
@@ -370,90 +449,105 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildListCard(String title, String description, String imagePath) {
-    return Container(
-      height: 70,
-      decoration: BoxDecoration(
-        color: darkGreen,
-        borderRadius: BorderRadius.circular(10),
-      ),
+  // CARD HEWAN
+  Widget _buildAnimalCard({
+    required String title,
+    required String description,
+    required String imagePath,
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
-      child: Row(
-        children: [
-          // Gambar sebelah kiri
-          // Gambar sebelah kiri
-          Padding(
-            padding: const EdgeInsets.only(left: 2),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: Image.asset(
-                imagePath,
-                width: 120,
-                height: 84,
-                fit: BoxFit.cover,
-              ),
-            ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 10,
+            top: 10,
+            bottom: 0,
+            right: 0,
           ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 3,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Color(0xFF17452F),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
 
+                    const SizedBox(height: 5),
 
-          // Judul dan deskripsi
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  description,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white70, fontSize: 9),
-                ),
-              ],
-            ),
-          ),
+                    Text(
+                      description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.black54,
+                        fontSize: 10,
+                        height: 1.3,
+                      ),
+                    ),
 
-          // Icon sebelah kanan
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Transform.rotate(
-              angle: 0.785398,
-              child: Container(
-                width: 18,
-                height: 18,
-                color: Colors.white,
-                child: Transform.rotate(
-                  angle: -0.785398,
-                  child: Icon(
-                    Icons.arrow_forward_ios,
-                    color: darkGreen,
-                    size: 11,
-                  ),
+                    const SizedBox(height: 8),
+
+                    const _HoverLihatButton(),
+                  ],
                 ),
               ),
-            ),
+
+              const SizedBox(width: 4),
+
+              // GAMBAR
+              // GAMBAR HEWAN
+              Expanded(
+                flex: 6,
+                child: ClipRect(
+                  child: FittedBox(
+                    fit: BoxFit.fitHeight,
+                    alignment: Alignment.bottomRight,
+                    clipBehavior: Clip.hardEdge,
+                    child: Transform.flip(
+                      flipX: true,
+                      child: Image.asset(
+                        imagePath,
+                        height: 170,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        errorBuilder: (_, __, ___) =>
+                            Icon(icon, size: 60, color: primaryGreen),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  // --- WIDGET COUNTDOWN IDUL ADHA ---
-
+  // COUNTDOWN IDUL ADHA
   Widget _buildCountdownCard() {
     return StreamBuilder<int>(
       stream: Stream.periodic(const Duration(seconds: 1), (count) => count),
       initialData: 0,
       builder: (context, snapshot) {
-        // Menghitung sisa waktu menuju Idul Adha
         final targetDate = DateTime(2027, 5, 17);
         final difference = targetDate.difference(DateTime.now());
 
@@ -479,42 +573,22 @@ class _HomePageState extends State<HomePage> {
           ),
           child: Column(
             children: [
-              // Baris 1: Teks & Tombol Panah
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.nights_stay_outlined,
-                          color: Color(0xFFE5C47E),
-                          size: 18,
-                        ),
-                        SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            "Idul Adha sudah semakin dekat!",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  const Icon(
+                    Icons.nights_stay_outlined,
+                    color: Color(0xFFE5C47E),
+                    size: 18,
                   ),
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.arrow_forward_ios,
-                      color: Colors.white,
-                      size: 12,
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text(
+                      'Idul Adha sudah semakin dekat!',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -522,7 +596,6 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 16),
 
-              // Baris 2: Gambar Sapi & Kotak Angka
               Row(
                 children: [
                   Image.asset(
@@ -538,10 +611,10 @@ class _HomePageState extends State<HomePage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _buildTimeBox("${remaining.inDays}", "Hari"),
-                        _buildTimeBox("${remaining.inHours % 24}", "Jam"),
-                        _buildTimeBox("${remaining.inMinutes % 60}", "Menit"),
-                        _buildTimeBox("${remaining.inSeconds % 60}", "Detik"),
+                        _buildTimeBox('${remaining.inDays}', 'Hari'),
+                        _buildTimeBox('${remaining.inHours % 24}', 'Jam'),
+                        _buildTimeBox('${remaining.inMinutes % 60}', 'Menit'),
+                        _buildTimeBox('${remaining.inSeconds % 60}', 'Detik'),
                       ],
                     ),
                   ),
@@ -554,8 +627,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  // Helper untuk Kotak Angka
-
+  // KOTAK WAKTU COUNTDOWN
   Widget _buildTimeBox(String value, String label) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
@@ -582,6 +654,53 @@ class _HomePageState extends State<HomePage> {
             style: const TextStyle(color: Colors.white70, fontSize: 10),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HoverLihatButton extends StatefulWidget {
+  const _HoverLihatButton();
+
+  @override
+  State<_HoverLihatButton> createState() => _HoverLihatButtonState();
+}
+
+class _HoverLihatButtonState extends State<_HoverLihatButton> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+        decoration: BoxDecoration(
+          color: _isHovered ? const Color(0xFF006B3F) : const Color(0xFFE8F5EE),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.arrow_forward_rounded,
+              color: _isHovered ? Colors.white : const Color(0xFF006B3F),
+              size: 14,
+            ),
+            const SizedBox(width: 4),
+            Text(
+              'Lihat',
+              style: TextStyle(
+                color: _isHovered ? Colors.white : const Color(0xFF006B3F),
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

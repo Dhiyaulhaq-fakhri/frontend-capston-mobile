@@ -3,12 +3,15 @@
 import 'package:flutter/material.dart';
 import 'package:frontend_capston/features/services/presentation/pages/rawat_page.dart';
 import 'package:frontend_capston/features/transactions/presentation/pages/tracking_page.dart';
+import 'package:frontend_capston/services/auth_service.dart';
+import 'package:frontend_capston/core/auth_guard.dart';
 
 enum OrderStatus { pending, paid, processing, shipped, completed, cancelled }
 
 enum OrderFilter { semua, berlangsung, selesai, dibatalkan }
 
 enum OrderDetailType { tracking, rawat }
+
 class _Order {
   final int id;
   final String orderNumber;
@@ -132,6 +135,26 @@ class _PesananPageState extends State<PesananPage> {
   static const Color _green = Color(0xFF2B4234);
   static const Color _greenDark = Color(0xFF1D3025);
   static const Color _pageBackground = Color(0xFFF5F7F4);
+
+  bool _isLoggedIn = false;
+  bool _isCheckingAuth = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkLoginStatus();
+  }
+
+  Future<void> _checkLoginStatus() async {
+    final token = await AuthService.getToken();
+
+    if (!mounted) return;
+
+    setState(() {
+      _isLoggedIn = token != null && token.isNotEmpty;
+      _isCheckingAuth = false;
+    });
+  }
 
   OrderFilter _selectedFilter = OrderFilter.semua;
   String _searchQuery = '';
@@ -275,18 +298,39 @@ class _PesananPageState extends State<PesananPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHeader(),
-            _buildSearchField(),
-            _buildOverview(),
-            _buildFilterSection(),
+
             Expanded(
-              child: orders.isEmpty
-                  ? _buildEmptyState()
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                      itemCount: orders.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
-                      itemBuilder: (context, index) =>
-                          _buildOrderCard(orders[index]),
+              child: _isCheckingAuth
+                  ? const Center(
+                      child: CircularProgressIndicator(color: _green),
+                    )
+                  : !_isLoggedIn
+                  ? _buildGuestState()
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildSearchField(),
+                        _buildOverview(),
+                        _buildFilterSection(),
+
+                        Expanded(
+                          child: orders.isEmpty
+                              ? _buildEmptyState()
+                              : ListView.separated(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    8,
+                                    16,
+                                    24,
+                                  ),
+                                  itemCount: orders.length,
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox(height: 12),
+                                  itemBuilder: (context, index) =>
+                                      _buildOrderCard(orders[index]),
+                                ),
+                        ),
+                      ],
                     ),
             ),
           ],
@@ -332,6 +376,91 @@ class _PesananPageState extends State<PesananPage> {
             child: const Icon(Icons.receipt_long_outlined, color: _green),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildGuestState() {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: const Color(0xFFE9EDE8)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 82,
+                height: 82,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFE9EFE8),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.shopping_bag_outlined,
+                  size: 38,
+                  color: _green,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              const Text(
+                'Login untuk Melihat Pesanan',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: _greenDark,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Text(
+                'Masuk ke akunmu terlebih dahulu untuk melihat '
+                'status pembelian, memantau pengiriman, dan '
+                'mengakses riwayat pesanan.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.grey.shade600,
+                  fontSize: 12,
+                  height: 1.6,
+                ),
+              ),
+
+              const SizedBox(height: 22),
+
+              SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: ElevatedButton(
+                  onPressed: () async {
+                    await AuthGuard.requireLogin(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _green,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Login Sekarang',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

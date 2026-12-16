@@ -328,7 +328,9 @@ class CatalogMockData {
 }
 
 class CatalogPage extends StatefulWidget {
-  const CatalogPage({super.key});
+  final String initialType;
+
+  const CatalogPage({super.key, this.initialType = 'Semua'});
 
   @override
   State<CatalogPage> createState() => _CatalogPageState();
@@ -347,6 +349,7 @@ class _CatalogPageState extends State<CatalogPage> {
   String? _loadError;
 
   String _selectedType = 'Semua';
+
   String _selectedWeight = 'Semua Bobot';
   String? _selectedCity;
   String? _selectedBreed;
@@ -377,6 +380,15 @@ class _CatalogPageState extends State<CatalogPage> {
   @override
   void initState() {
     super.initState();
+
+    const availableTypes = ['Semua', 'Kambing', 'Domba', 'Sapi', 'Kerbau'];
+
+    // Mengatur filter berdasarkan kategori dari HomePage.
+    _selectedType = availableTypes.contains(widget.initialType)
+        ? widget.initialType
+        : 'Semua';
+
+    // Mengambil data ternak dari backend.
     _loadLivestock();
   }
 
