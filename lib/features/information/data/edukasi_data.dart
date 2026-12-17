@@ -2017,57 +2017,58 @@ class EdukasiData {
               referensi: 'Sahih Muslim no. 728; kitab-kitab fikih tentang salat sunnah rawatib.',
               materiTerkait: ['ibadah-sunnah-duha', 'mengenal-shalat'],
               blokKonten: [
-  EdukasiBlokKonten(
-    jenis: 'paragraf',
-    judul: 'Mengenal Salat Rawatib',
-    isi: 'Salat rawatib merupakan salat sunnah yang '
-        'mengiringi salat fardu. Ibadah ini dilakukan '
-        'sebelum atau sesudah salat wajib sebagai '
-        'tambahan amal kebaikan.',
-  ),
-  EdukasiBlokKonten(
-    jenis: 'daftar',
-    judul: 'Jenis Salat Rawatib',
-    items: [
-      'Qabliyah: salat sunnah yang dilakukan sebelum salat fardu.',
-      'Ba’diyah: salat sunnah yang dilakukan setelah salat fardu.',
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'langkah',
-    judul: 'Contoh Susunan 12 Rakaat Rawatib',
-    items: [
-      '2 rakaat sebelum Subuh.',
-      '4 rakaat sebelum Zuhur.',
-      '2 rakaat setelah Zuhur.',
-      '2 rakaat setelah Magrib.',
-      '2 rakaat setelah Isya.',
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'bacaan',
-    judul: 'Keutamaan Menjaga Salat Rawatib',
-    bacaan: [
-      EdukasiDalil(
-        sumber: 'Sahih Muslim no. 728',
-        arab: 'مَنْ صَلَّى اثْنَتَيْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بِهِنَّ بَيْتٌ فِي الْجَنَّةِ',
-        latin: 'Man ṣallā iṡnatay ‘asyrata rak‘atan fī yaumin wa laylatin bunīya lahū bihinna baitun fil-jannah.',
-        terjemahan: 'Siapa yang mengerjakan dua belas rakaat dalam sehari semalam, akan dibangunkan untuknya sebuah rumah di surga.',
-        keterangan: 'Hadis ini menjelaskan keutamaan menjaga salat sunnah rawatib.',
-      ),
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'tips',
-    judul: 'Mulai Menjaga Rawatib',
-    items: [
-      'Mulai dengan dua rakaat sebelum Subuh.',
-      'Biasakan menambahkan rawatib secara bertahap.',
-      'Pelajari tata cara salat sesuai tuntunan yang diikuti.',
-      'Jangan sampai salat sunnah mengabaikan kewajiban salat fardu.',
-    ],
-  ),
-],
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Salat Rawatib',
+                  isi:
+                      'Salat rawatib merupakan salat sunnah yang '
+                      'mengiringi salat fardu. Ibadah ini dilakukan '
+                      'sebelum atau sesudah salat wajib sebagai '
+                      'tambahan amal kebaikan.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Jenis Salat Rawatib',
+                  items: [
+                    'Qabliyah: salat sunnah yang dilakukan sebelum salat fardu.',
+                    'Ba’diyah: salat sunnah yang dilakukan setelah salat fardu.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Contoh Susunan 12 Rakaat Rawatib',
+                  items: [
+                    '2 rakaat sebelum Subuh.',
+                    '4 rakaat sebelum Zuhur.',
+                    '2 rakaat setelah Zuhur.',
+                    '2 rakaat setelah Magrib.',
+                    '2 rakaat setelah Isya.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Keutamaan Menjaga Salat Rawatib',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'Sahih Muslim no. 728',
+                      arab: 'مَنْ صَلَّى اثْنَتَيْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بِهِنَّ بَيْتٌ فِي الْجَنَّةِ',
+                      latin: 'Man ṣallā iṡnatay ‘asyrata rak‘atan fī yaumin wa laylatin bunīya lahū bihinna baitun fil-jannah.',
+                      terjemahan: 'Siapa yang mengerjakan dua belas rakaat dalam sehari semalam, akan dibangunkan untuknya sebuah rumah di surga.',
+                      keterangan: 'Hadis ini menjelaskan keutamaan menjaga salat sunnah rawatib.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Mulai Menjaga Rawatib',
+                  items: [
+                    'Mulai dengan dua rakaat sebelum Subuh.',
+                    'Biasakan menambahkan rawatib secara bertahap.',
+                    'Pelajari tata cara salat sesuai tuntunan yang diikuti.',
+                    'Jangan sampai salat sunnah mengabaikan kewajiban salat fardu.',
+                  ],
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'ibadah-sunnah-duha',
@@ -2111,63 +2112,65 @@ class EdukasiData {
                 'keutamaan-dzikir-petang',
               ],
               blokKonten: [
-  EdukasiBlokKonten(
-    jenis: 'paragraf',
-    judul: 'Mengenal Salat Duha dan Tahajud',
-    isi: 'Salat Duha dan Tahajud merupakan dua ibadah '
-        'sunnah yang memiliki waktu pelaksanaan berbeda. '
-        'Keduanya dapat menjadi kesempatan untuk '
-        'menambah ibadah dan mendekatkan diri kepada Allah.',
-  ),
-  EdukasiBlokKonten(
-    jenis: 'langkah',
-    judul: 'Panduan Salat Duha',
-    items: [
-      'Dilaksanakan setelah matahari terbit dan meninggi.',
-      'Waktu pelaksanaannya berakhir sebelum masuk waktu Zuhur.',
-      'Dikerjakan minimal dua rakaat.',
-      'Dapat ditambah sesuai kemampuan dan tuntunan yang dipelajari.',
-      'Akhiri salat dengan salam.',
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'langkah',
-    judul: 'Panduan Salat Tahajud',
-    items: [
-      'Dilaksanakan setelah salat Isya dan setelah tidur.',
-      'Waktunya berlangsung hingga sebelum Subuh.',
-      'Kerjakan minimal dua rakaat.',
-      'Salat dapat dilakukan dua rakaat demi dua rakaat.',
-      'Akhiri dengan witir jika belum melaksanakan witir.',
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'daftar',
-    judul: 'Perbedaan Keduanya',
-    items: [
-      'Salat Duha dilakukan pada waktu pagi menjelang siang.',
-      'Salat Tahajud dilakukan pada malam hari setelah tidur.',
-      'Keduanya merupakan ibadah sunnah, bukan pengganti salat wajib.',
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'tips',
-    judul: 'Membangun Kebiasaan Ibadah',
-    items: [
-      'Mulai dari dua rakaat sesuai kemampuan.',
-      'Gunakan pengingat waktu ibadah.',
-      'Jaga kualitas dan kekhusyukan salat.',
-      'Jangan memaksakan diri hingga mengabaikan kesehatan dan kewajiban.',
-    ],
-  ),
-  EdukasiBlokKonten(
-    jenis: 'kesimpulan',
-    judul: 'Beribadah Sesuai Kemampuan',
-    isi: 'Tidak perlu langsung membiasakan semua ibadah '
-        'sekaligus. Mulailah secara bertahap, pelajari '
-        'tuntunannya, dan jaga konsistensi.',
-  ),
-],
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Salat Duha dan Tahajud',
+                  isi:
+                      'Salat Duha dan Tahajud merupakan dua ibadah '
+                      'sunnah yang memiliki waktu pelaksanaan berbeda. '
+                      'Keduanya dapat menjadi kesempatan untuk '
+                      'menambah ibadah dan mendekatkan diri kepada Allah.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Panduan Salat Duha',
+                  items: [
+                    'Dilaksanakan setelah matahari terbit dan meninggi.',
+                    'Waktu pelaksanaannya berakhir sebelum masuk waktu Zuhur.',
+                    'Dikerjakan minimal dua rakaat.',
+                    'Dapat ditambah sesuai kemampuan dan tuntunan yang dipelajari.',
+                    'Akhiri salat dengan salam.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Panduan Salat Tahajud',
+                  items: [
+                    'Dilaksanakan setelah salat Isya dan setelah tidur.',
+                    'Waktunya berlangsung hingga sebelum Subuh.',
+                    'Kerjakan minimal dua rakaat.',
+                    'Salat dapat dilakukan dua rakaat demi dua rakaat.',
+                    'Akhiri dengan witir jika belum melaksanakan witir.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Perbedaan Keduanya',
+                  items: [
+                    'Salat Duha dilakukan pada waktu pagi menjelang siang.',
+                    'Salat Tahajud dilakukan pada malam hari setelah tidur.',
+                    'Keduanya merupakan ibadah sunnah, bukan pengganti salat wajib.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Membangun Kebiasaan Ibadah',
+                  items: [
+                    'Mulai dari dua rakaat sesuai kemampuan.',
+                    'Gunakan pengingat waktu ibadah.',
+                    'Jaga kualitas dan kekhusyukan salat.',
+                    'Jangan memaksakan diri hingga mengabaikan kesehatan dan kewajiban.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Beribadah Sesuai Kemampuan',
+                  isi:
+                      'Tidak perlu langsung membiasakan semua ibadah '
+                      'sekaligus. Mulailah secara bertahap, pelajari '
+                      'tuntunannya, dan jaga konsistensi.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2217,6 +2220,59 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Baqarah ayat 195.',
               materiTerkait: ['muhasabah-diri', 'menjaga-lisan'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Diri Sendiri adalah Amanah',
+                  isi:
+                      'Tubuh, kesehatan, waktu, dan kehidupan merupakan '
+                      'nikmat dari Allah. Menjaganya adalah bentuk rasa '
+                      'syukur dan tanggung jawab seorang muslim.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Hal yang Perlu Dijaga',
+                  items: [
+                    'Menjaga kesehatan dengan makan makanan yang baik dan beristirahat cukup.',
+                    'Menjaga kebersihan tubuh dan lingkungan.',
+                    'Menggunakan waktu untuk belajar, bekerja, dan beribadah.',
+                    'Menjaga kehormatan diri dan menjauhi perbuatan buruk.',
+                    'Memperhatikan kesehatan fisik dan kebutuhan istirahat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menjaga Diri dalam Kehidupan Sehari-hari',
+                  items: [
+                    'Buat jadwal kegiatan yang seimbang.',
+                    'Penuhi kebutuhan tubuh dengan baik.',
+                    'Pilih lingkungan pertemanan yang membawa pengaruh positif.',
+                    'Gunakan kemampuan untuk kegiatan yang bermanfaat.',
+                    'Evaluasi kebiasaan yang perlu diperbaiki.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Landasan Menjaga Diri',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Baqarah: 195',
+                      arab: 'وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ وَأَحْسِنُوا إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ',
+                      latin: 'Wa lā tulqū bi-aidīkum ilat-tahlukati wa aḥsinū, innallāha yuḥibbul-muḥsinīn.',
+                      terjemahan: 'Janganlah kamu menjatuhkan dirimu sendiri ke dalam kebinasaan dan berbuatbaiklah. Sesungguhnya Allah menyukai orang-orang yang berbuat baik.',
+                      keterangan: 'Ayat ini mengingatkan agar kita tidak melakukan hal yang membahayakan diri dan senantiasa berbuat baik.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Rawat Amanah yang Diberikan',
+                  isi:
+                      'Menjaga diri bukan berarti hanya memikirkan diri '
+                      'sendiri. Dengan merawat tubuh, waktu, dan perilaku, '
+                      'kita dapat menjalankan tanggung jawab dengan lebih baik.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'muhasabah-diri',
@@ -2245,6 +2301,63 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Hasyr ayat 18.',
               materiTerkait: ['menjaga-amanah-diri', 'akhlak-menjaga-lisan'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Belajar Mengenali Kekurangan Diri',
+                  isi:
+                      'Muhasabah adalah proses mengevaluasi diri atas '
+                      'perbuatan, perkataan, dan keputusan yang telah '
+                      'dilakukan. Tujuannya adalah memperbaiki diri, '
+                      'bukan terus-menerus menyalahkan diri sendiri.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Pertanyaan untuk Introspeksi',
+                  items: [
+                    'Apakah ibadah wajib sudah dilaksanakan dengan baik?',
+                    'Apakah perkataan hari ini menyakiti orang lain?',
+                    'Apakah tanggung jawab sudah diselesaikan?',
+                    'Apakah waktu telah digunakan untuk hal bermanfaat?',
+                    'Apa satu hal yang bisa diperbaiki besok?',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Melakukan Muhasabah',
+                  items: [
+                    'Luangkan waktu sebelum tidur.',
+                    'Ingat kembali aktivitas yang dilakukan sepanjang hari.',
+                    'Kenali kesalahan dan kekurangan tanpa mencari pembenaran.',
+                    'Mohon ampun kepada Allah atas kesalahan yang dilakukan.',
+                    'Jika merugikan orang lain, berusahalah meminta maaf dan memperbaikinya.',
+                    'Buat niat untuk memperbaiki satu kebiasaan mulai esok hari.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Landasan Muhasabah',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Hasyr: 18',
+                      arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ',
+                      latin: 'Yā ayyuhallażīna āmanuttaqullāha wal-tanẓur nafsum mā qaddamat lighad.',
+                      terjemahan: 'Wahai orang-orang yang beriman, bertakwalah kepada Allah dan hendaklah setiap orang memperhatikan apa yang telah diperbuatnya untuk hari esok.',
+                      keterangan: 'Ayat ini mengingatkan manusia untuk memperhatikan amal yang telah dilakukan sebagai bekal kehidupan akhirat.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Jangan Terlalu Keras pada Diri Sendiri',
+                  items: [
+                    'Akui kesalahan, tetapi jangan kehilangan harapan.',
+                    'Fokus pada perubahan yang bisa dilakukan.',
+                    'Hargai kemajuan kecil dalam memperbaiki diri.',
+                    'Jadikan kegagalan sebagai pelajaran.',
+                  ],
+                ),
+              ],
             ),
           ],
         ),
@@ -2285,6 +2398,63 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Hujurat ayat 13.',
               materiTerkait: ['adab-terhadap-tetangga', 'menjaga-lisan'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Menghargai Perbedaan',
+                  isi:
+                      'Kita hidup bersama orang-orang yang memiliki '
+                      'pendapat, kebiasaan, dan keadaan yang berbeda. '
+                      'Islam mengajarkan kita untuk memperlakukan sesama '
+                      'dengan baik dan tidak merendahkan orang lain.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh Sikap Menghormati Sesama',
+                  items: [
+                    'Mendengarkan ketika orang lain berbicara.',
+                    'Tidak mengejek fisik, pekerjaan, atau keadaan seseorang.',
+                    'Menghargai perbedaan pendapat.',
+                    'Berbicara dengan bahasa yang sopan.',
+                    'Membantu orang lain sesuai kemampuan.',
+                    'Tidak membeda-bedakan orang berdasarkan kedudukan sosial.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menyampaikan Pendapat dengan Santun',
+                  items: [
+                    'Dengarkan pendapat orang lain sampai selesai.',
+                    'Pahami maksud pembicaraan sebelum menanggapi.',
+                    'Sampaikan pendapat dengan bahasa yang baik.',
+                    'Hindari hinaan dan perkataan yang merendahkan.',
+                    'Terima perbedaan selama tidak mengharuskan kita membenarkan sesuatu yang salah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Landasan Saling Menghormati',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Hujurat: 13',
+                      arab: 'إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ',
+                      latin: 'Inna akramakum ‘indallāhi atqākum.',
+                      terjemahan: 'Sesungguhnya yang paling mulia di antara kamu di sisi Allah ialah orang yang paling bertakwa.',
+                      keterangan: 'Kemuliaan manusia tidak ditentukan oleh kekayaan, penampilan, atau kedudukan sosial.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Mulai dari Hal Sederhana',
+                  items: [
+                    'Biasakan mengucapkan salam.',
+                    'Ucapkan terima kasih ketika menerima bantuan.',
+                    'Minta maaf ketika melakukan kesalahan.',
+                    'Jangan memotong pembicaraan orang lain.',
+                  ],
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'adab-terhadap-tetangga',
@@ -2320,6 +2490,62 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah An-Nisa ayat 36; Sahih Al-Bukhari no. 6018.',
               materiTerkait: ['menghormati-sesama', 'akhlak-menjaga-lisan'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Tetangga adalah Bagian dari Kehidupan Kita',
+                  isi:
+                      'Tetangga merupakan orang-orang yang tinggal '
+                      'di sekitar tempat tinggal kita. Hubungan yang '
+                      'baik dengan tetangga dapat menciptakan lingkungan '
+                      'yang aman, nyaman, dan saling peduli.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Adab terhadap Tetangga',
+                  items: [
+                    'Menyapa dan mengucapkan salam.',
+                    'Tidak mengganggu ketenangan tetangga.',
+                    'Menjaga kebersihan lingkungan bersama.',
+                    'Membantu ketika tetangga mengalami kesulitan.',
+                    'Berbagi makanan atau rezeki sesuai kemampuan.',
+                    'Menjaga rahasia dan tidak membicarakan keburukan tetangga.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Contoh Penerapan dalam Kehidupan',
+                  items: [
+                    'Mengecilkan volume suara ketika malam hari.',
+                    'Tidak membuang sampah sembarangan.',
+                    'Menawarkan bantuan ketika tetangga membutuhkan pertolongan.',
+                    'Menjenguk tetangga yang sedang sakit jika memungkinkan.',
+                    'Menjaga sikap ketika menggunakan fasilitas bersama.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Landasan Berbuat Baik kepada Tetangga',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. An-Nisa: 36',
+                      arab: 'وَالْجَارِ ذِي الْقُرْبَىٰ وَالْجَارِ الْجُنُبِ',
+                      latin: 'Wal-jāril-qurbā wal-jāril-junubi.',
+                      terjemahan: 'Dan berbuat baiklah kepada tetangga yang dekat dan tetangga yang jauh.',
+                      keterangan: 'Ayat ini memerintahkan kita untuk berbuat baik kepada tetangga.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Ciptakan Lingkungan yang Harmonis',
+                  isi:
+                      'Kebaikan kepada tetangga tidak harus berupa '
+                      'sesuatu yang besar. Sikap ramah, menjaga ketenangan, '
+                      'dan kesediaan membantu sudah menjadi bentuk '
+                      'kepedulian yang berarti.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2359,6 +2585,64 @@ class EdukasiData {
               ],
               referensi: 'Sahih Al-Bukhari no. 6018; Sahih Muslim no. 47.',
               materiTerkait: ['menghindari-ghibah', 'menghormati-sesama'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Perkataan Mencerminkan Akhlak',
+                  isi:
+                      'Lisan dapat digunakan untuk menyampaikan ilmu, '
+                      'nasihat, dan kebaikan. Namun, perkataan yang tidak '
+                      'dijaga juga dapat menyakiti hati dan merusak hubungan '
+                      'dengan orang lain.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh Menjaga Lisan',
+                  items: [
+                    'Berbicara dengan sopan kepada siapa pun.',
+                    'Menghindari kata-kata kasar dan hinaan.',
+                    'Tidak menyebarkan kabar yang belum jelas.',
+                    'Tidak mempermalukan orang lain.',
+                    'Menggunakan perkataan untuk memberikan manfaat.',
+                    'Memilih diam ketika tidak ada hal baik yang perlu disampaikan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Berkata Baik atau Diam',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'Sahih Al-Bukhari no. 6018',
+                      arab: 'فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+                      latin: 'Falyaqul khairan au liyaṣmut.',
+                      terjemahan: 'Hendaklah ia berkata baik atau diam.',
+                      keterangan:
+                          'Hadis ini mengajarkan pentingnya menjaga perkataan.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Berpikir Sebelum Berbicara',
+                  items: [
+                    'Pikirkan apakah perkataan tersebut benar.',
+                    'Pertimbangkan apakah perkataan tersebut bermanfaat.',
+                    'Perhatikan apakah cara penyampaiannya dapat menyakiti orang lain.',
+                    'Jika perlu mengkritik, sampaikan dengan cara yang santun.',
+                    'Jika salah berbicara, segera akui dan minta maaf.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Latihan Menjaga Perkataan',
+                  items: [
+                    'Biasakan tidak langsung membalas ketika sedang marah.',
+                    'Hindari komentar yang merendahkan orang lain.',
+                    'Gunakan media sosial secara bertanggung jawab.',
+                    'Jangan ikut menyebarkan percakapan yang mempermalukan seseorang.',
+                  ],
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'menghindari-ghibah',
@@ -2394,6 +2678,69 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Hujurat ayat 6 dan 12.',
               materiTerkait: ['akhlak-menjaga-lisan', 'menghormati-sesama'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Ghibah dan Fitnah',
+                  isi:
+                      'Tidak semua hal yang kita ketahui tentang orang '
+                      'lain boleh dibicarakan. Islam mengajarkan kita '
+                      'untuk menjaga kehormatan sesama dan berhati-hati '
+                      'ketika menyampaikan informasi.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Perbedaan Ghibah dan Buhtan',
+                  items: [
+                    'Ghibah adalah membicarakan sesuatu tentang seseorang yang benar adanya, tetapi ia tidak menyukainya jika hal itu dibicarakan.',
+                    'Buhtan adalah menyampaikan tuduhan atau perkataan yang tidak benar tentang seseorang.',
+                    'Fitnah dalam penggunaan sehari-hari dapat merujuk pada tuduhan atau informasi palsu yang merugikan orang lain.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Larangan Menggunjing',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Hujurat: 12',
+                      arab: 'وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًا',
+                      latin: 'Wa lā yaghtab ba‘ḍukum ba‘ḍā.',
+                      terjemahan: 'Janganlah sebagian kamu menggunjing sebagian yang lain.',
+                      keterangan: 'Ayat ini melarang perbuatan ghibah atau membicarakan keburukan orang lain.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menghindari Ghibah',
+                  items: [
+                    'Hindari pembicaraan yang berisi keburukan orang lain.',
+                    'Alihkan pembicaraan menuju hal yang lebih bermanfaat.',
+                    'Jangan ikut menertawakan kekurangan seseorang.',
+                    'Ingat bahwa setiap manusia memiliki kekurangan.',
+                    'Gunakan waktu untuk memperbaiki diri sendiri.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Berhati-hati di Media Sosial',
+                  items: [
+                    'Periksa kebenaran informasi sebelum membagikannya.',
+                    'Jangan menyebarkan aib orang lain.',
+                    'Hindari komentar yang menghina atau mempermalukan.',
+                    'Jangan ikut menyebarkan gosip hanya karena sedang ramai.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Jaga Kehormatan Sesama',
+                  isi:
+                      'Sebelum membicarakan orang lain, tanyakan kepada '
+                      'diri sendiri apakah perkataan tersebut benar, '
+                      'bermanfaat, dan perlu disampaikan. Menjaga lisan '
+                      'adalah bagian dari menjaga hubungan antarmanusia.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2448,6 +2795,63 @@ class EdukasiData {
               ],
               referensi: 'Sahih Muslim no. 8, hadis Jibril.',
               materiTerkait: ['mengenal-tauhid', 'iman-qada-qadar'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Apa Itu Rukun Iman?',
+                  isi:
+                      'Rukun iman adalah enam dasar keyakinan yang '
+                      'harus diyakini oleh seorang muslim. Keimanan '
+                      'tidak hanya diucapkan, tetapi juga diyakini '
+                      'dalam hati dan tercermin melalui perilaku.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Enam Rukun Iman',
+                  items: [
+                    'Iman kepada Allah: meyakini bahwa Allah adalah Tuhan Yang Maha Esa.',
+                    'Iman kepada malaikat: meyakini keberadaan malaikat sebagai makhluk Allah.',
+                    'Iman kepada kitab-kitab Allah: meyakini kitab yang diturunkan kepada para rasul.',
+                    'Iman kepada rasul: meyakini para utusan Allah yang menyampaikan wahyu.',
+                    'Iman kepada hari akhir: meyakini kehidupan setelah kematian dan hari pembalasan.',
+                    'Iman kepada qada dan qadar: meyakini ketetapan Allah, baik maupun buruk menurut pandangan manusia.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Landasan Enam Rukun Iman',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'HR. Muslim no. 8',
+                      arab: 'أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ',
+                      latin: 'An tu’mina billāhi wa malāikatihi wa kutubihi wa rusulihi wal-yaumil-ākhiri wa tu’mina bil-qadari khairihi wa syarrihi.',
+                      terjemahan: 'Engkau beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, hari akhir, serta beriman kepada takdir yang baik maupun yang buruk.',
+                      keterangan: 'Bagian dari hadis Jibril yang menjelaskan pengertian iman.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Menerapkan Rukun Iman',
+                  items: [
+                    'Mengenal Allah melalui nama dan sifat-Nya.',
+                    'Mempelajari ajaran Al-Qur’an dan tuntunan Rasulullah.',
+                    'Meyakini keberadaan malaikat dan tugas-tugasnya.',
+                    'Meneladani ajaran para rasul.',
+                    'Mengingat bahwa setiap perbuatan akan dipertanggungjawabkan.',
+                    'Menerima ketetapan Allah sambil tetap berusaha melakukan kebaikan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Iman sebagai Dasar Kehidupan',
+                  isi:
+                      'Enam rukun iman menjadi landasan keyakinan seorang '
+                      'muslim. Memahaminya membantu kita menjalani '
+                      'kehidupan dengan lebih taat, bertanggung jawab, '
+                      'dan memiliki tujuan yang baik.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'iman-kepada-malaikat',
@@ -2479,6 +2883,64 @@ class EdukasiData {
               referensi:
                   'Al-Qur’an, Surah Al-Baqarah ayat 285; QS. At-Tahrim ayat 6.',
               materiTerkait: ['mengenal-rukun-iman', 'mengenal-tauhid'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Malaikat',
+                  isi:
+                      'Malaikat adalah makhluk Allah yang diciptakan '
+                      'dari cahaya dan selalu taat kepada perintah-Nya. '
+                      'Mereka memiliki tugas masing-masing sebagaimana '
+                      'yang dijelaskan dalam Al-Qur’an dan hadis.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Nama Malaikat dan Tugas yang Dikenal',
+                  items: [
+                    'Jibril: menyampaikan wahyu atas perintah Allah.',
+                    'Mikail: bertugas mengatur hujan dan rezeki atas perintah Allah.',
+                    'Israfil: bertugas meniup sangkakala.',
+                    'Malaikat maut: mencabut nyawa atas perintah Allah.',
+                    'Munkar dan Nakir: bertanya kepada manusia di alam kubur.',
+                    'Raqib dan Atid: mencatat amal perbuatan manusia.',
+                    'Malik: penjaga neraka.',
+                    'Ridwan: nama yang dikenal dalam tradisi Islam sebagai penjaga surga.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Perintah Beriman kepada Malaikat',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. An-Nisa: 136',
+                      arab: 'وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ',
+                      latin: 'Wa malāikatihi wa kutubihi wa rusulihi wal-yaumil-ākhir.',
+                      terjemahan: 'Dan (berimanlah) kepada malaikat-malaikat-Nya, kitab-kitab-Nya, rasul-rasul-Nya, dan hari akhir.',
+                      keterangan: 'Bagian ayat yang menyebutkan beberapa perkara yang wajib diimani.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Hikmah Beriman kepada Malaikat',
+                  items: [
+                    'Menyadari bahwa Allah mengatur alam semesta dengan kehendak-Nya.',
+                    'Berusaha menjaga perilaku karena amal manusia dicatat.',
+                    'Menumbuhkan ketaatan kepada Allah.',
+                    'Tidak meremehkan perbuatan baik maupun buruk.',
+                    'Meningkatkan rasa syukur atas ciptaan Allah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Malaikat Selalu Taat kepada Allah',
+                  isi:
+                      'Beriman kepada malaikat mengajarkan kita untuk '
+                      'meyakini perkara gaib yang diberitakan melalui '
+                      'wahyu dan berusaha menjalani kehidupan dalam '
+                      'ketaatan kepada Allah.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2519,6 +2981,65 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Ikhlas ayat 1-4; QS. Al-Baqarah ayat 163.',
               materiTerkait: ['bahaya-syirik', 'mengenal-rukun-iman'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Memahami Makna Tauhid',
+                  isi:
+                      'Tauhid adalah keyakinan untuk mengesakan Allah '
+                      'dalam seluruh aspek ketuhanan dan ibadah. '
+                      'Seorang muslim meyakini bahwa hanya Allah '
+                      'yang berhak disembah dan tidak ada sekutu bagi-Nya.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Pokok Pembahasan Tauhid',
+                  items: [
+                    'Tauhid Rububiyah: meyakini bahwa Allah adalah pencipta, pemilik, dan pengatur alam semesta.',
+                    'Tauhid Uluhiyah: mengesakan Allah dalam seluruh bentuk ibadah.',
+                    'Tauhid Asma wa Sifat: menetapkan nama dan sifat Allah sebagaimana dijelaskan dalam wahyu, tanpa menyerupakan-Nya dengan makhluk.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Surah Al-Ikhlas tentang Keesaan Allah',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Ikhlas: 1',
+                      arab: 'قُلْ هُوَ اللّٰهُ اَحَدٌ',
+                      latin: 'Qul huwallāhu aḥad.',
+                      terjemahan: 'Katakanlah (Nabi Muhammad), Dialah Allah Yang Maha Esa.',
+                      keterangan: 'Ayat ini menegaskan keesaan Allah.',
+                    ),
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Ikhlas: 2',
+                      arab: 'اَللّٰهُ الصَّمَدُ',
+                      latin: 'Allāhuṣ-ṣamad.',
+                      terjemahan: 'Allah tempat meminta segala sesuatu.',
+                      keterangan: 'Seluruh makhluk membutuhkan Allah, sedangkan Allah tidak membutuhkan siapa pun.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh Penerapan Tauhid',
+                  items: [
+                    'Beribadah hanya kepada Allah.',
+                    'Memohon pertolongan dan berdoa kepada Allah.',
+                    'Tidak menyekutukan Allah dengan sesuatu apa pun.',
+                    'Meyakini bahwa segala sesuatu terjadi atas kehendak Allah.',
+                    'Menjalankan ibadah sesuai tuntunan yang benar.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Tauhid sebagai Dasar Ibadah',
+                  isi:
+                      'Memahami tauhid membantu seorang muslim '
+                      'menjaga kemurnian keyakinan dan menjadikan '
+                      'seluruh ibadah ditujukan kepada Allah semata.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'bahaya-syirik',
@@ -2549,6 +3070,69 @@ class EdukasiData {
               referensi:
                   'Al-Qur’an, Surah Luqman ayat 13; QS. An-Nisa ayat 48.',
               materiTerkait: ['mengenal-tauhid', 'mengenal-rukun-iman'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Apa Itu Syirik?',
+                  isi:
+                      'Syirik adalah mempersekutukan Allah dengan '
+                      'sesuatu dalam perkara yang menjadi hak khusus '
+                      'Allah. Syirik merupakan dosa yang sangat besar '
+                      'dan bertentangan dengan prinsip tauhid.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Mengenal Bentuk Syirik',
+                  items: [
+                    'Syirik besar: memberikan bentuk ibadah kepada selain Allah, seperti berdoa atau menyembah selain-Nya.',
+                    'Syirik kecil: perbuatan yang disebut syirik dalam dalil, tetapi tidak sampai mengeluarkan seseorang dari Islam, seperti riya dalam ibadah.',
+                    'Perbuatan yang mengarah kepada syirik perlu dipelajari dengan hati-hati agar tidak mudah menghakimi orang lain.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Nasihat tentang Larangan Syirik',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Luqman: 13',
+                      arab: 'يَا بُنَيَّ لَا تُشْرِكْ بِاللَّهِ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ',
+                      latin: 'Yā bunayya lā tusyrik billāh, innasy-syirka laẓulmun ‘aẓīm.',
+                      terjemahan: 'Wahai anakku, janganlah mempersekutukan Allah. Sesungguhnya mempersekutukan Allah benar-benar kezaliman yang besar.',
+                      keterangan: 'Nasihat Luqman kepada anaknya tentang pentingnya menjaga tauhid.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menjaga Kemurnian Tauhid',
+                  items: [
+                    'Pelajari dasar-dasar akidah dari Al-Qur’an dan hadis.',
+                    'Beribadah hanya kepada Allah.',
+                    'Hindari praktik ibadah yang tidak memiliki dasar yang benar.',
+                    'Periksa niat agar ibadah tidak dilakukan untuk mencari pujian manusia.',
+                    'Bertanya kepada guru agama yang kompeten ketika menemukan persoalan akidah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Berhati-hati dalam Memahami Syirik',
+                  items: [
+                    'Jangan mudah menuduh orang lain melakukan syirik.',
+                    'Pelajari konteks dalil sebelum mengambil kesimpulan.',
+                    'Bedakan antara kesalahan perbuatan dan penilaian terhadap seseorang.',
+                    'Utamakan ilmu dan penjelasan ulama yang dapat dipercaya.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Jaga Keyakinan dan Ibadah',
+                  isi:
+                      'Mempelajari bahaya syirik bertujuan agar kita '
+                      'menjaga kemurnian tauhid, memperbaiki ibadah, '
+                      'dan tidak mudah menghakimi keyakinan orang lain '
+                      'tanpa ilmu.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2598,6 +3182,59 @@ class EdukasiData {
               referensi:
                   'Al-Qur’an, Surah Al-Qamar ayat 49; Sahih Muslim no. 8.',
               materiTerkait: ['ikhtiar-dan-tawakal', 'mengenal-rukun-iman'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Memahami Qada dan Qadar',
+                  isi:
+                      'Qada dan qadar berkaitan dengan ketetapan Allah '
+                      'atas seluruh makhluk dan kejadian. Seorang muslim '
+                      'meyakini bahwa ilmu dan kehendak Allah meliputi '
+                      'segala sesuatu.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Empat Pokok Keimanan kepada Takdir',
+                  items: [
+                    'Al-Ilmu: meyakini bahwa Allah mengetahui segala sesuatu.',
+                    'Al-Kitabah: meyakini bahwa segala sesuatu telah dicatat oleh Allah.',
+                    'Al-Masyi’ah: meyakini bahwa segala sesuatu terjadi atas kehendak Allah.',
+                    'Al-Khalq: meyakini bahwa Allah adalah pencipta segala sesuatu.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Segala Sesuatu dalam Ketetapan Allah',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Qamar: 49',
+                      arab: 'إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ',
+                      latin: 'Innā kulla syai’in khalaqnāhu biqadar.',
+                      terjemahan: 'Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran (takdir).',
+                      keterangan: 'Ayat ini menjelaskan bahwa penciptaan Allah berlangsung menurut ketetapan dan ukuran-Nya.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh Memahami Takdir',
+                  items: [
+                    'Kelahiran dan kematian berada dalam ketetapan Allah.',
+                    'Manusia tidak mengetahui seluruh hal yang akan terjadi.',
+                    'Hasil suatu usaha tidak selalu sesuai dengan harapan.',
+                    'Musibah dapat menjadi ujian dan kesempatan untuk bersabar.',
+                    'Nikmat yang diterima menjadi alasan untuk bersyukur.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Menerima Ketetapan Allah',
+                  isi:
+                      'Beriman kepada qada dan qadar bukan berarti '
+                      'berhenti berusaha. Seorang muslim tetap berikhtiar, '
+                      'berdoa, dan menerima hasil dengan sikap yang baik.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'ikhtiar-dan-tawakal',
@@ -2636,6 +3273,80 @@ class EdukasiData {
               referensi:
                   'Al-Qur’an, Surah Ali Imran ayat 159; QS. An-Najm ayat 39.',
               materiTerkait: ['iman-qada-qadar', 'muhasabah-diri'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Usaha dan Berserah Diri kepada Allah',
+                  isi:
+                      'Ikhtiar adalah usaha sungguh-sungguh untuk '
+                      'mencapai tujuan yang baik. Tawakal adalah '
+                      'menyerahkan hasil kepada Allah setelah '
+                      'melakukan usaha dan mengambil sebab yang benar.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menerapkan Ikhtiar dan Tawakal',
+                  items: [
+                    'Tentukan tujuan yang baik dan tidak bertentangan dengan ajaran Islam.',
+                    'Susun rencana dan lakukan usaha yang diperlukan.',
+                    'Gunakan kemampuan dan kesempatan dengan sebaik-baiknya.',
+                    'Berdoa memohon pertolongan Allah.',
+                    'Serahkan hasil kepada Allah setelah berusaha.',
+                    'Evaluasi hasil dan perbaiki usaha jika diperlukan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Tawakal Bukan Berarti Berdiam Diri',
+                  isi:
+                      'Tawakal tidak berarti meninggalkan usaha. '
+                      'Seseorang tetap perlu belajar, bekerja, menjaga '
+                      'kesehatan, dan mengambil langkah yang benar. '
+                      'Hasil akhirnya diserahkan kepada Allah.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Bermusyawarah dan Bertawakal',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Ali Imran: 159',
+                      arab: 'فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ',
+                      latin: 'Fa iżā ‘azamta fatawakkal ‘alallāh, innallāha yuḥibbul-mutawakkilīn.',
+                      terjemahan: 'Apabila engkau telah membulatkan tekad, bertawakallah kepada Allah. Sesungguhnya Allah mencintai orang-orang yang bertawakal.',
+                      keterangan: 'Ayat ini mengajarkan untuk mengambil keputusan dan kemudian bertawakal kepada Allah.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh dalam Kehidupan',
+                  items: [
+                    'Belajar dengan sungguh-sungguh sebelum menghadapi ujian.',
+                    'Bekerja dengan jujur untuk memperoleh rezeki.',
+                    'Menjaga kesehatan sekaligus berdoa memohon kesembuhan.',
+                    'Mempersiapkan diri sebelum mengambil keputusan penting.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Menjaga Keseimbangan',
+                  items: [
+                    'Jangan hanya berdoa tanpa melakukan usaha.',
+                    'Jangan mengandalkan kemampuan diri sendiri hingga melupakan Allah.',
+                    'Jangan berputus asa ketika hasil belum sesuai harapan.',
+                    'Terus belajar dan memperbaiki usaha.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Berusaha, Berdoa, dan Bertawakal',
+                  isi:
+                      'Ikhtiar menunjukkan kesungguhan manusia dalam '
+                      'berusaha, sedangkan tawakal menunjukkan '
+                      'ketergantungan hati kepada Allah. Keduanya '
+                      'perlu berjalan bersama.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2686,6 +3397,66 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Anbiya ayat 51-70; QS. As-Saffat ayat 99-111.',
               materiTerkait: ['kisah-nabi-musa', 'keteladanan-sahabat'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Nabi Ibrahim AS',
+                  isi: 'Nabi Ibrahim AS adalah salah satu rasul Allah yang mendapat gelar Khalilullah, yaitu kekasih Allah. Beliau dikenal karena keteguhan tauhid, keberanian menyampaikan kebenaran, dan ketaatannya kepada Allah.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Perjalanan Dakwah Nabi Ibrahim',
+                  items: [
+                    'Mencari kebenaran dan menyadari bahwa matahari, bulan, serta bintang bukanlah Tuhan yang patut disembah.',
+                    'Mengajak kaumnya meninggalkan penyembahan berhala dan hanya menyembah Allah.',
+                    'Menghadapi penentangan kaumnya setelah menyampaikan dakwah tauhid.',
+                    'Menghancurkan berhala-berhala kaumnya sebagai bentuk penolakan terhadap penyembahan berhala.',
+                    'Menghadapi hukuman dibakar, tetapi Allah menyelamatkannya dari api.',
+                    'Membangun Ka’bah bersama putranya, Nabi Ismail AS, sebagai tempat ibadah kepada Allah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Ketaatan dalam Ujian',
+                  isi: 'Nabi Ibrahim AS juga dikenal melalui kesediaannya menaati perintah Allah dalam berbagai ujian berat. Bersama keluarganya, beliau menunjukkan kesabaran dan keyakinan yang kuat terhadap ketetapan Allah.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Anbiya: 69',
+                      arab: 'قُلْنَا يَٰنَارُ كُونِي بَرْدًا وَسَلَٰمًا عَلَىٰٓ إِبْرَٰهِيمَ',
+                      latin:
+                          'Qulnā yā nāru kūnī bardaw wa salāman ‘alā Ibrāhīm.',
+                      terjemahan: 'Kami berfirman, “Wahai api! Jadilah kamu dingin dan penyelamat bagi Ibrahim.”',
+                      keterangan: 'Ayat ini menjelaskan pertolongan Allah kepada Nabi Ibrahim ketika kaumnya berusaha mencelakakannya dengan api.',
+                    ),
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Baqarah: 127',
+                      arab: 'وَإِذْ يَرْفَعُ إِبْرَٰهِيمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَٰعِيلُ',
+                      latin: 'Wa iż yarfa‘u Ibrāhīmul-qawā‘ida minal-baiti wa Ismā‘īl.',
+                      terjemahan: 'Dan (ingatlah) ketika Ibrahim meninggikan fondasi Baitullah bersama Ismail.',
+                      keterangan: 'Ayat ini menceritakan pembangunan Ka’bah oleh Nabi Ibrahim dan Nabi Ismail.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Teladan yang Bisa Kita Ambil',
+                  items: [
+                    'Memegang teguh keimanan meskipun menghadapi tekanan.',
+                    'Berani menyampaikan kebenaran dengan bijaksana.',
+                    'Bersabar ketika menghadapi ujian.',
+                    'Mendahulukan ketaatan kepada Allah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Kisah Nabi Ibrahim mengajarkan bahwa keimanan membutuhkan keteguhan, kesabaran, dan ketaatan. Pertolongan Allah selalu menjadi harapan bagi hamba yang beriman dan berserah diri kepada-Nya.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'kisah-nabi-musa',
@@ -2717,6 +3488,67 @@ class EdukasiData {
               referensi:
                   'Al-Qur’an, Surah Taha ayat 9-98; QS. Al-Qasas ayat 3-46.',
               materiTerkait: ['kisah-nabi-ibrahim', 'iman-qada-qadar'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Nabi Musa AS',
+                  isi: 'Nabi Musa AS adalah salah satu nabi dan rasul Allah yang kisahnya banyak disebutkan dalam Al-Qur’an. Beliau diutus untuk mengajak Fir’aun dan kaumnya menyembah Allah serta membebaskan Bani Israil dari penindasan.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Perjalanan Hidup Nabi Musa',
+                  items: [
+                    'Ketika masih bayi, Nabi Musa dihanyutkan ke sungai atas petunjuk Allah untuk menyelamatkannya dari ancaman Fir’aun.',
+                    'Beliau kemudian dibesarkan di lingkungan keluarga Fir’aun.',
+                    'Setelah dewasa, Nabi Musa meninggalkan Mesir dan tinggal di Madyan.',
+                    'Allah mengangkat Nabi Musa sebagai rasul dan memberinya tugas untuk menghadapi Fir’aun.',
+                    'Nabi Musa menyampaikan dakwah dengan dukungan mukjizat dari Allah.',
+                    'Allah menyelamatkan Nabi Musa dan Bani Israil ketika mereka dikejar Fir’aun dan pasukannya.',
+                    'Allah memberikan kitab Taurat sebagai petunjuk bagi Bani Israil.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Keberanian Menghadapi Kezaliman',
+                  isi: 'Nabi Musa tidak gentar menyampaikan kebenaran meskipun harus berhadapan dengan penguasa yang zalim. Beliau juga memohon kepada Allah agar diberi kelapangan hati dan kemudahan dalam menyampaikan risalah.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Taha: 25–26',
+                      arab:
+                          'رَبِّ ٱشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِيٓ أَمْرِي',
+                      latin: 'Rabbisyraḥ lī ṣadrī. Wa yassir lī amrī.',
+                      terjemahan: 'Ya Tuhanku, lapangkanlah dadaku dan mudahkanlah untukku urusanku.',
+                      keterangan: 'Doa Nabi Musa ketika memohon pertolongan Allah sebelum menjalankan tugas dakwah.',
+                    ),
+                    EdukasiDalil(
+                      sumber: 'QS. Asy-Syu’ara: 63',
+                      arab: 'فَأَوْحَيْنَآ إِلَىٰ مُوسَىٰٓ أَنِ ٱضْرِب بِّعَصَاكَ ٱلْبَحْرَ',
+                      latin: 'Fa auḥainā ilā Mūsā an-iḍrib bi‘aṣākal-baḥr.',
+                      terjemahan: 'Lalu Kami wahyukan kepada Musa, “Pukullah laut itu dengan tongkatmu.”',
+                      keterangan: 'Ayat ini menceritakan pertolongan Allah kepada Nabi Musa dan Bani Israil.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Teladan yang Bisa Kita Ambil',
+                  items: [
+                    'Berani membela kebenaran dan menolak kezaliman.',
+                    'Berdoa dan memohon pertolongan Allah sebelum menghadapi kesulitan.',
+                    'Bersabar ketika menghadapi tantangan.',
+                    'Tetap berusaha dan bertawakal kepada Allah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Kisah Nabi Musa mengajarkan keberanian, kesabaran, dan keyakinan kepada pertolongan Allah. Kekuasaan manusia tidak ada apa-apanya dibandingkan kekuasaan Allah.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2758,6 +3590,57 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah At-Taubah ayat 40; Sahih Al-Bukhari, Kitab Fada’il Ashab an-Nabi.',
               materiTerkait: ['keteladanan-umar', 'sejarah-peradaban-islam'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Abu Bakar Ash-Shiddiq',
+                  isi: 'Abu Bakar Ash-Shiddiq RA adalah sahabat dekat Rasulullah SAW dan khalifah pertama setelah wafatnya beliau. Abu Bakar dikenal karena kejujuran, kesetiaan, kedermawanan, serta keteguhannya dalam menjaga ajaran Islam.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Peran Penting Abu Bakar',
+                  items: [
+                    'Menjadi sahabat dekat Rasulullah dan mendampingi beliau dalam berbagai keadaan.',
+                    'Menemani Rasulullah ketika hijrah dari Makkah menuju Madinah.',
+                    'Menjadi khalifah pertama yang memimpin umat Islam setelah wafatnya Rasulullah.',
+                    'Mengambil keputusan untuk menjaga persatuan umat ketika menghadapi berbagai tantangan.',
+                    'Memerintahkan pengumpulan ayat-ayat Al-Qur’an dalam satu kumpulan setelah banyak penghafal Al-Qur’an gugur dalam peperangan Yamamah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Kepemimpinan dan Keteguhan Iman',
+                  isi: 'Abu Bakar menunjukkan keteguhan dalam menjaga prinsip agama sekaligus memperhatikan keadaan umat. Dalam masa kepemimpinannya, beliau menghadapi tantangan besar, termasuk munculnya kelompok yang menolak kewajiban zakat dan berbagai pergolakan setelah wafatnya Rasulullah.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil tentang Keutamaan Sahabat',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. At-Taubah: 40',
+                      arab: 'إِذْ يَقُولُ لِصَٰحِبِهِۦ لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا',
+                      latin: 'Iż yaqūlu liṣāḥibihī lā taḥzan innallāha ma‘anā.',
+                      terjemahan: 'Ketika dia berkata kepada sahabatnya, “Janganlah engkau bersedih, sesungguhnya Allah bersama kita.”',
+                      keterangan: 'Ayat ini menceritakan peristiwa hijrah ketika Rasulullah SAW bersama sahabatnya berada di dalam gua. Sahabat yang dimaksud dalam ayat ini adalah Abu Bakar Ash-Shiddiq.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Teladan yang Bisa Kita Ambil',
+                  items: [
+                    'Membiasakan diri berkata jujur dan menjaga amanah.',
+                    'Setia mendukung kebaikan dan persaudaraan.',
+                    'Berani mengambil tanggung jawab.',
+                    'Mengutamakan kepentingan umat daripada kepentingan pribadi.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Abu Bakar Ash-Shiddiq mengajarkan bahwa keimanan perlu dibuktikan melalui kejujuran, kesetiaan, pengorbanan, dan tanggung jawab.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'keteladanan-umar',
@@ -2787,6 +3670,58 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah An-Nisa ayat 58; sejarah Khulafaur Rasyidin.',
               materiTerkait: ['keteladanan-sahabat', 'sejarah-peradaban-islam'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Umar bin Khattab',
+                  isi: 'Umar bin Khattab RA adalah salah satu sahabat Rasulullah SAW dan khalifah kedua dalam sejarah kepemimpinan Islam. Beliau dikenal karena ketegasan, keberanian, keadilan, dan kesungguhannya dalam menjalankan tanggung jawab.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Karakter dan Peran Umar',
+                  items: [
+                    'Dikenal tegas dalam membedakan kebenaran dan kebatilan.',
+                    'Menjadi khalifah kedua setelah Abu Bakar Ash-Shiddiq.',
+                    'Mengembangkan tata kelola pemerintahan dan administrasi wilayah.',
+                    'Memperhatikan kesejahteraan masyarakat dan pengelolaan keuangan umat.',
+                    'Mendorong musyawarah dalam mengambil keputusan penting.',
+                    'Memperkuat lembaga dan sistem pemerintahan untuk mengurus kebutuhan masyarakat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Keadilan dalam Kepemimpinan',
+                  isi: 'Umar memberikan perhatian besar terhadap keadilan dan tanggung jawab seorang pemimpin. Ketegasan tidak seharusnya digunakan untuk menindas, tetapi untuk menjaga hak dan kepentingan masyarakat.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil tentang Keadilan',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. An-Nisa: 58',
+                      arab: 'إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَٰنَٰتِ إِلَىٰٓ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ ٱلنَّاسِ أَن تَحْكُمُوا۟ بِٱلْعَدْلِ',
+                      latin: 'Innallāha ya’murukum an tu’addul-amānāti ilā ahlihā wa iżā ḥakamtum bainan-nāsi an taḥkumū bil-‘adl.',
+                      terjemahan: 'Sesungguhnya Allah menyuruh kamu menyampaikan amanah kepada yang berhak menerimanya dan apabila kamu menetapkan hukum di antara manusia hendaknya kamu menetapkannya dengan adil.',
+                      keterangan: 'Ayat ini menjadi prinsip penting dalam menjalankan amanah dan kepemimpinan secara adil.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Teladan yang Bisa Kita Ambil',
+                  items: [
+                    'Bersikap adil kepada siapa pun tanpa pilih kasih.',
+                    'Berani bertanggung jawab atas keputusan sendiri.',
+                    'Mendengarkan pendapat orang lain sebelum mengambil keputusan.',
+                    'Tidak menyalahgunakan kekuasaan atau kepercayaan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Umar bin Khattab mengajarkan bahwa pemimpin yang baik harus berani, adil, amanah, dan mengutamakan kemaslahatan masyarakat.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2828,6 +3763,57 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Mujadilah ayat 11; kajian sejarah peradaban Islam.',
               materiTerkait: ['ilmuwan-muslim', 'keteladanan-umar'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Peradaban Islam',
+                  isi: 'Peradaban Islam berkembang melalui perjalanan panjang sejak masa Rasulullah SAW, masa Khulafaur Rasyidin, hingga berbagai dinasti dan kerajaan Islam. Perkembangannya mencakup bidang keagamaan, pendidikan, ilmu pengetahuan, perdagangan, seni, dan pemerintahan.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Perjalanan Peradaban Islam',
+                  items: [
+                    'Masa Rasulullah SAW: membangun masyarakat Islam di Makkah dan Madinah berdasarkan keimanan, persaudaraan, dan aturan kehidupan bersama.',
+                    'Masa Khulafaur Rasyidin: memperkuat pemerintahan dan penyebaran Islam setelah wafatnya Rasulullah.',
+                    'Masa Dinasti Umayyah: perkembangan wilayah pemerintahan dan administrasi yang semakin luas.',
+                    'Masa Dinasti Abbasiyah: berkembangnya kegiatan penerjemahan, perpustakaan, pendidikan, dan penelitian ilmu pengetahuan.',
+                    'Perkembangan berbagai pusat peradaban: kota-kota seperti Baghdad, Kairo, Cordoba, dan wilayah lainnya menjadi pusat kegiatan ilmu, perdagangan, dan kebudayaan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Kontribusi dalam Ilmu Pengetahuan',
+                  isi: 'Dalam berbagai periode sejarah, ilmuwan dan masyarakat Muslim ikut berkontribusi dalam pengembangan matematika, kedokteran, astronomi, optika, geografi, dan bidang lainnya. Perkembangan ini juga dipengaruhi pertukaran ilmu dengan peradaban lain.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil tentang Pentingnya Ilmu',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Mujadilah: 11',
+                      arab: 'يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَٰتٍ',
+                      latin: 'Yarfa‘illāhullażīna āmanū minkum wallażīna ūtul-‘ilma darajāt.',
+                      terjemahan: 'Allah akan mengangkat derajat orang-orang yang beriman di antara kamu dan orang-orang yang diberi ilmu beberapa derajat.',
+                      keterangan: 'Ayat ini menjelaskan kemuliaan orang beriman dan berilmu.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Hal yang Bisa Kita Pelajari',
+                  items: [
+                    'Menghargai ilmu dan semangat belajar.',
+                    'Terbuka terhadap perkembangan pengetahuan yang bermanfaat.',
+                    'Menjaga warisan sejarah dan kebudayaan.',
+                    'Menggunakan ilmu untuk membantu kehidupan masyarakat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Sejarah peradaban Islam menunjukkan bahwa ilmu, pendidikan, kerja sama, dan nilai-nilai keimanan memiliki peran penting dalam membangun masyarakat.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'ilmuwan-muslim',
@@ -2857,6 +3843,58 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Taha ayat 114; kajian sejarah sains dan peradaban Islam.',
               materiTerkait: ['sejarah-peradaban-islam', 'mengenal-rukun-iman'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengenal Ilmuwan Muslim',
+                  isi: 'Dalam sejarah Islam, banyak tokoh Muslim yang memberikan sumbangan penting bagi perkembangan ilmu pengetahuan. Mereka mempelajari, mengembangkan, dan menyebarkan ilmu melalui penelitian, penulisan karya, pengamatan, serta kegiatan pendidikan.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Tokoh dan Kontribusinya',
+                  items: [
+                    'Al-Khwarizmi: dikenal melalui karya dalam matematika, terutama aljabar dan metode perhitungan.',
+                    'Ibn al-Haytham: memberikan kontribusi penting dalam kajian cahaya dan penglihatan melalui pengamatan serta eksperimen.',
+                    'Al-Biruni: mempelajari berbagai bidang, termasuk astronomi, matematika, geografi, dan kajian kebudayaan.',
+                    'Ibn Sina: dikenal melalui karya-karyanya dalam bidang kedokteran dan filsafat.',
+                    'Al-Jazari: dikenal karena rancangan mesin dan perangkat mekanis dalam karya tekniknya.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengapa Kontribusi Mereka Penting?',
+                  isi: 'Karya para ilmuwan tersebut menjadi bagian dari sejarah perkembangan pengetahuan dunia. Mereka tidak bekerja dalam ruang yang terpisah, melainkan turut membangun tradisi keilmuan melalui pembelajaran dari berbagai sumber, pengembangan gagasan, dan pertukaran pengetahuan lintas peradaban.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil tentang Keutamaan Ilmu',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Taha: 114',
+                      arab: 'وَقُل رَّبِّ زِدْنِي عِلْمًا',
+                      latin: 'Wa qur rabbi zidnī ‘ilmā.',
+                      terjemahan: 'Dan katakanlah, “Ya Tuhanku, tambahkanlah ilmu kepadaku.”',
+                      keterangan: 'Ayat ini mengajarkan pentingnya memohon tambahan ilmu kepada Allah.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Semangat Ilmuwan Muslim untuk Kita',
+                  items: [
+                    'Memiliki rasa ingin tahu dan semangat belajar.',
+                    'Tidak mudah menyerah ketika menghadapi kesulitan.',
+                    'Membiasakan diri mencari informasi dari sumber tepercaya.',
+                    'Menggunakan pengetahuan untuk menghasilkan manfaat bagi orang lain.',
+                    'Mengembangkan ilmu dengan tetap menjaga etika dan tanggung jawab.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Para ilmuwan Muslim mengajarkan bahwa belajar, berpikir kritis, melakukan penelitian, dan berbagi ilmu merupakan bagian penting dari kontribusi bagi kehidupan manusia.',
+                ),
+              ],
             ),
           ],
         ),
@@ -2912,6 +3950,60 @@ class EdukasiData {
                 'mengenal-zakat-mal',
                 'delapan-golongan-mustahik',
               ],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Apa Itu Zakat Fitrah?',
+                  isi: 'Zakat fitrah adalah zakat yang wajib ditunaikan oleh setiap Muslim yang memenuhi ketentuannya pada akhir Ramadan. Zakat ini menjadi bentuk penyucian diri bagi orang yang berpuasa sekaligus sarana membantu fakir miskin agar dapat merasakan kebahagiaan pada hari raya Idul Fitri.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Ketentuan Zakat Fitrah',
+                  items: [
+                    'Wajib bagi Muslim yang memiliki kelebihan kebutuhan pokok untuk dirinya dan orang yang menjadi tanggungannya pada malam dan hari raya Idul Fitri.',
+                    'Besarnya zakat fitrah adalah satu sha’ makanan pokok. Di Indonesia umumnya ditunaikan dengan beras sekitar 2,5 kg atau 3,5 liter per jiwa, mengikuti ketentuan lembaga zakat setempat.',
+                    'Zakat fitrah dapat ditunaikan sejak Ramadan dan paling lambat sebelum pelaksanaan salat Idul Fitri.',
+                    'Zakat fitrah diberikan kepada golongan yang berhak menerima zakat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menunaikan Zakat Fitrah',
+                  items: [
+                    'Hitung jumlah anggota keluarga yang wajib dibayarkan zakat fitrahnya.',
+                    'Siapkan makanan pokok sesuai ketentuan yang berlaku di daerah setempat atau nilai uang yang ditetapkan oleh lembaga zakat berwenang.',
+                    'Niatkan pembayaran zakat fitrah karena Allah.',
+                    'Salurkan melalui amil zakat terpercaya atau langsung kepada penerima yang berhak.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Baqarah: 43',
+                      arab: 'وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ',
+                      latin: 'Wa aqīmuṣ-ṣalāta wa ātuz-zakāh.',
+                      terjemahan: 'Dirikanlah salat dan tunaikanlah zakat.',
+                      keterangan: 'Ayat ini menunjukkan perintah menunaikan zakat sebagai bagian dari kewajiban seorang Muslim.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Hal yang Perlu Diperhatikan',
+                  items: [
+                    'Jangan menunda pembayaran hingga melewati waktu yang ditentukan.',
+                    'Pastikan jumlah zakat sesuai ketentuan daerah.',
+                    'Pilih penyaluran yang amanah dan tepat sasaran.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Zakat fitrah mengajarkan kepedulian, kebersamaan, dan rasa syukur. Melalui zakat, kebahagiaan Idul Fitri diharapkan dapat dirasakan oleh lebih banyak orang.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'mengenal-zakat-mal',
@@ -2944,6 +4036,68 @@ class EdukasiData {
               materiTerkait: [
                 'mengenal-zakat-fitrah',
                 'delapan-golongan-mustahik',
+              ],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Apa Itu Zakat Mal?',
+                  isi: 'Zakat mal adalah zakat atas harta tertentu yang dimiliki seorang Muslim apabila telah memenuhi syarat wajib zakat. Harta yang dikenai zakat dapat berupa emas, perak, uang, hasil perdagangan, dan jenis harta lainnya sesuai ketentuan syariat.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Syarat Umum Zakat Mal',
+                  items: [
+                    'Harta dimiliki secara sah dan berada dalam kepemilikan penuh.',
+                    'Harta mencapai nisab atau batas minimum yang diwajibkan zakat.',
+                    'Untuk jenis harta tertentu, telah mencapai haul atau masa kepemilikan satu tahun hijriah.',
+                    'Jenis dan cara perhitungan zakat mengikuti ketentuan masing-masing kategori harta.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Contoh Perhitungan Zakat',
+                  isi: 'Sebagai contoh sederhana, zakat uang simpanan yang memenuhi nisab dan haul umumnya dihitung sebesar 2,5% dari harta yang wajib dizakati. Perhitungan sebenarnya perlu memperhatikan jenis harta, nisab, utang yang diperhitungkan, dan ketentuan lembaga zakat.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Menghitung Zakat Mal',
+                  items: [
+                    'Identifikasi jenis harta yang dimiliki.',
+                    'Periksa apakah harta tersebut termasuk objek zakat.',
+                    'Bandingkan nilainya dengan nisab yang berlaku.',
+                    'Periksa apakah syarat haul berlaku dan telah terpenuhi.',
+                    'Hitung besaran zakat sesuai ketentuan jenis harta tersebut.',
+                    'Salurkan zakat kepada penerima yang berhak.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. At-Taubah: 103',
+                      arab: 'خُذْ مِنْ أَمْوَٰلِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا',
+                      latin: 'Khuż min amwālihim ṣadaqatan tuṭahhiruhum wa tuzakkīhim bihā.',
+                      terjemahan: 'Ambillah zakat dari harta mereka guna membersihkan dan menyucikan mereka.',
+                      keterangan: 'Ayat ini menjelaskan fungsi zakat sebagai sarana penyucian harta dan jiwa.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Tips Mengelola Zakat',
+                  items: [
+                    'Catat aset dan harta yang dimiliki secara teratur.',
+                    'Gunakan kalkulator zakat dari lembaga terpercaya sebagai alat bantu.',
+                    'Periksa ketentuan nisab terbaru sebelum menghitung.',
+                    'Jangan ragu berkonsultasi kepada amil atau ahli fikih zakat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Zakat mal mengajarkan bahwa harta merupakan amanah. Sebagian harta yang kita miliki terdapat hak orang lain yang perlu ditunaikan sesuai ketentuan syariat.',
+                ),
               ],
             ),
           ],
@@ -2987,6 +4141,64 @@ class EdukasiData {
               referensi:
                   'Al-Qur’an, Surah An-Nisa ayat 29; kajian fikih muamalah.',
               materiTerkait: ['kejujuran-dalam-berdagang', 'mengenal-riba'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Jual Beli dalam Islam',
+                  isi: 'Jual beli merupakan kegiatan pertukaran barang atau jasa dengan imbalan yang disepakati. Islam membolehkan jual beli selama dilakukan dengan cara yang halal, saling rela, jelas, dan tidak mengandung unsur yang dilarang.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Prinsip Jual Beli yang Baik',
+                  items: [
+                    'Dilakukan atas dasar kerelaan antara penjual dan pembeli.',
+                    'Barang atau jasa yang diperjualbelikan harus halal dan memiliki manfaat yang dibenarkan.',
+                    'Harga, kualitas, jumlah, serta kondisi barang dijelaskan secara transparan.',
+                    'Tidak mengandung penipuan, manipulasi, atau penyembunyian cacat barang.',
+                    'Tidak mengandung riba dan praktik transaksi yang dilarang.',
+                    'Kedua pihak memahami kesepakatan transaksi.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh Penerapan Sehari-hari',
+                  items: [
+                    'Penjual menjelaskan kondisi barang secara jujur.',
+                    'Pembeli memeriksa barang sebelum menyepakati transaksi.',
+                    'Harga disampaikan dengan jelas sejak awal.',
+                    'Penjual tidak menggunakan timbangan atau ukuran yang curang.',
+                    'Kedua pihak menyelesaikan transaksi sesuai kesepakatan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. An-Nisa: 29',
+                      arab: 'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوٓا۟ أَمْوَٰلَكُم بَيْنَكُم بِٱلْبَٰطِلِ إِلَّآ أَن تَكُونَ تِجَٰرَةً عَن تَرَاضٍ مِّنكُمْ',
+                      latin: 'Yā ayyuhallażīna āmanū lā ta’kulū amwālakum bainakum bil-bāṭili illā an takūna tijāratan ‘an tarāḍim minkum.',
+                      terjemahan: 'Wahai orang-orang yang beriman, janganlah kamu saling memakan harta sesamamu dengan jalan yang batil, kecuali dalam perdagangan yang berlaku atas dasar suka sama suka di antara kamu.',
+                      keterangan: 'Ayat ini menjadi dasar pentingnya kerelaan dan kejujuran dalam transaksi.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Tips Menjadi Penjual dan Pembeli yang Baik',
+                  items: [
+                    'Utamakan kejujuran dalam setiap transaksi.',
+                    'Jangan menyembunyikan kekurangan barang.',
+                    'Hindari memaksakan transaksi kepada orang lain.',
+                    'Selesaikan pembayaran dan penyerahan barang sesuai kesepakatan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Jual beli dalam Islam bukan hanya tentang keuntungan, tetapi juga tentang kejujuran, keadilan, kerelaan, dan keberkahan dalam mencari rezeki.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'kejujuran-dalam-berdagang',
@@ -3023,6 +4235,58 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Mutaffifin ayat 1-3; Sahih Muslim no. 102.',
               materiTerkait: ['prinsip-jual-beli-islam', 'mengenal-riba'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Mengapa Kejujuran Penting?',
+                  isi: 'Kejujuran merupakan salah satu akhlak utama dalam Islam, termasuk ketika melakukan kegiatan perdagangan. Pedagang yang jujur akan menyampaikan kondisi barang apa adanya, memberikan informasi yang benar, dan memenuhi kesepakatan dengan pembeli.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Bentuk Kejujuran dalam Berdagang',
+                  items: [
+                    'Menjelaskan kualitas dan kondisi barang sesuai kenyataan.',
+                    'Tidak mengurangi timbangan atau ukuran.',
+                    'Tidak menggunakan informasi palsu untuk menarik pembeli.',
+                    'Menyampaikan harga dan biaya tambahan secara terbuka.',
+                    'Menepati janji mengenai kualitas, jumlah, dan waktu pengiriman.',
+                    'Bersedia bertanggung jawab apabila terjadi kesalahan dalam transaksi.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Keuntungan Bersikap Jujur',
+                  isi: 'Kejujuran membantu membangun kepercayaan antara penjual dan pembeli. Hubungan perdagangan yang dilandasi kepercayaan dapat menciptakan transaksi yang lebih sehat dan menghindarkan kedua pihak dari perselisihan.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil tentang Kejujuran',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Mutaffifin: 1–3',
+                      arab: 'وَيْلٌ لِّلْمُطَفِّفِينَ ۝ ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ ۝ وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ',
+                      latin: 'Wailul lil-muṭaffifīn. Allażīna iżaktālū ‘alan-nāsi yastaufūn. Wa iżā kālūhum aw wazanūhum yukhsirūn.',
+                      terjemahan: 'Celakalah orang-orang yang curang dalam takaran dan timbangan, yaitu mereka yang apabila menerima takaran dari orang lain mereka minta dicukupkan, tetapi apabila mereka menakar atau menimbang untuk orang lain, mereka mengurangi.',
+                      keterangan: 'Ayat ini mengecam kecurangan dalam takaran dan timbangan.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Biasakan Berdagang dengan Amanah',
+                  items: [
+                    'Jadikan kejujuran sebagai prinsip utama.',
+                    'Periksa barang sebelum dijual.',
+                    'Berikan informasi produk secara lengkap.',
+                    'Jangan mengorbankan kepercayaan demi keuntungan sesaat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Kejujuran dalam berdagang mencerminkan akhlak seorang Muslim. Keuntungan yang diperoleh dengan cara yang benar lebih bernilai daripada keuntungan besar yang diperoleh melalui kecurangan.',
+                ),
+              ],
             ),
           ],
         ),
@@ -3068,6 +4332,60 @@ class EdukasiData {
                 'utang-piutang-dalam-islam',
                 'prinsip-jual-beli-islam',
               ],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Apa Itu Riba?',
+                  isi: 'Riba secara umum berkaitan dengan tambahan yang disyaratkan dalam transaksi tertentu dan dilarang oleh syariat Islam. Pembahasan riba memiliki beberapa kategori dan ketentuan fikih, sehingga tidak semua tambahan dalam transaksi otomatis termasuk riba.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Jenis Riba yang Dikenal dalam Fikih',
+                  items: [
+                    'Riba qardh: tambahan yang disyaratkan atas pinjaman.',
+                    'Riba jahiliyah: tambahan akibat penundaan pembayaran utang yang telah jatuh tempo.',
+                    'Riba fadhl: pertukaran barang ribawi sejenis dengan kadar yang tidak sama.',
+                    'Riba nasi’ah: penangguhan dalam pertukaran barang ribawi yang mensyaratkan serah terima secara tunai.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Contoh yang Perlu Diwaspadai',
+                  items: [
+                    'Pinjaman uang dengan kewajiban membayar tambahan yang disyaratkan sebagai imbalan pinjaman.',
+                    'Menunda pembayaran utang dengan tambahan utang yang disyaratkan.',
+                    'Pertukaran barang ribawi sejenis dengan takaran yang tidak sama tanpa memenuhi ketentuan syariat.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Baqarah: 275',
+                      arab: 'وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ وَحَرَّمَ ٱلرِّبَوٰا۟',
+                      latin: 'Wa aḥallallāhul-bai‘a wa ḥarramar-ribā.',
+                      terjemahan: 'Padahal Allah telah menghalalkan jual beli dan mengharamkan riba.',
+                      keterangan: 'Ayat ini menjelaskan perbedaan antara jual beli yang dihalalkan dan riba yang diharamkan.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Sikap Bijak Menghindari Riba',
+                  items: [
+                    'Pelajari akad sebelum menyetujui transaksi.',
+                    'Pahami rincian biaya, kewajiban, dan konsekuensi pembayaran.',
+                    'Jangan terburu-buru mengambil pinjaman tanpa memahami ketentuannya.',
+                    'Konsultasikan transaksi yang meragukan kepada ahli fikih muamalah.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Islam mengajarkan umatnya untuk mencari rezeki melalui transaksi yang adil dan halal. Memahami riba membantu kita lebih berhati-hati dalam mengelola keuangan.',
+                ),
+              ],
             ),
             EdukasiMateri(
               id: 'utang-piutang-dalam-islam',
@@ -3107,6 +4425,71 @@ class EdukasiData {
               ],
               referensi: 'Al-Qur’an, Surah Al-Baqarah ayat 280 dan 282.',
               materiTerkait: ['mengenal-riba', 'kejujuran-dalam-berdagang'],
+              blokKonten: [
+                EdukasiBlokKonten(
+                  jenis: 'paragraf',
+                  judul: 'Utang Piutang sebagai Bentuk Tolong-Menolong',
+                  isi: 'Utang piutang atau qardh merupakan transaksi pemberian pinjaman yang bertujuan membantu orang lain. Dalam Islam, utang piutang diperbolehkan selama dilakukan dengan cara yang benar, tidak mengandung riba, dan disertai tanggung jawab untuk mengembalikannya.',
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'daftar',
+                  judul: 'Adab Utang Piutang',
+                  items: [
+                    'Meminjam sesuai kebutuhan dan kemampuan untuk mengembalikan.',
+                    'Menyepakati jumlah pinjaman dan waktu pengembalian.',
+                    'Mencatat transaksi untuk menghindari kesalahpahaman.',
+                    'Tidak mensyaratkan tambahan sebagai keuntungan dari pinjaman.',
+                    'Peminjam berusaha melunasi utang sesuai kesepakatan.',
+                    'Pemberi pinjaman memberikan kelonggaran kepada orang yang benar-benar kesulitan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'langkah',
+                  judul: 'Cara Melakukan Utang Piutang dengan Baik',
+                  items: [
+                    'Bicarakan kebutuhan dan kemampuan secara terbuka.',
+                    'Tentukan jumlah pinjaman dan waktu pengembalian.',
+                    'Buat catatan atau bukti kesepakatan.',
+                    'Hindari persyaratan yang bertentangan dengan prinsip syariat.',
+                    'Lakukan pembayaran sesuai kesepakatan dan simpan bukti pelunasan.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'bacaan',
+                  judul: 'Dalil Al-Qur’an',
+                  bacaan: [
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Baqarah: 282',
+                      arab: 'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰٓ أَجَلٍ مُّسَمًّى فَٱكْتُبُوهُ',
+                      latin: 'Yā ayyuhallażīna āmanū iżā tadāyantum bidainin ilā ajalim musamman faktubūh.',
+                      terjemahan: 'Wahai orang-orang yang beriman, apabila kamu melakukan utang piutang untuk waktu yang ditentukan, hendaklah kamu menuliskannya.',
+                      keterangan: 'Ayat ini mengajarkan pentingnya pencatatan transaksi utang piutang untuk menjaga hak kedua pihak.',
+                    ),
+                    EdukasiDalil(
+                      sumber: 'QS. Al-Baqarah: 280',
+                      arab: 'وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ',
+                      latin: 'Wa in kāna żū ‘usratin fanaẓiratun ilā maisarah.',
+                      terjemahan: 'Jika dia (orang yang berutang itu) dalam kesulitan, berilah tenggang waktu sampai dia memperoleh kelapangan.',
+                      keterangan: 'Ayat ini mengajarkan sikap lapang dada kepada peminjam yang benar-benar mengalami kesulitan.',
+                    ),
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'tips',
+                  judul: 'Ingat Sebelum Berutang',
+                  items: [
+                    'Utamakan kebutuhan daripada keinginan.',
+                    'Pastikan memiliki rencana pengembalian.',
+                    'Jangan mengabaikan kewajiban kepada pemberi pinjaman.',
+                    'Jika mengalami kesulitan, komunikasikan dengan baik.',
+                  ],
+                ),
+                EdukasiBlokKonten(
+                  jenis: 'kesimpulan',
+                  judul: 'Pelajaran Utama',
+                  isi: 'Utang piutang dalam Islam mengajarkan kepedulian sekaligus tanggung jawab. Membantu orang lain dan menjaga amanah harus berjalan beriringan.',
+                ),
+              ],
             ),
           ],
         ),
