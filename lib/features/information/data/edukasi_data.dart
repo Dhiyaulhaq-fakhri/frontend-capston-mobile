@@ -2354,7 +2354,7 @@ class EdukasiData {
       deskripsi: 'Mengenal ajaran Rasulullah SAW melalui hadis dan sunnah sebagai pedoman kehidupan.',
       pengantar: 'Selain Al-Qur’an, Rasulullah SAW memberikan teladan melalui perkataan, perbuatan, dan persetujuannya. Yuk, kenali hadis dan sunnah agar kita semakin memahami ajaran Islam.',
       warna: '0xFF8E6BBF',
-      ikon: 'auto_stories',
+      ikon: 'scroll',
       subkategori: [
         // =====================================================
         // 1. MENGENAL HADIS
@@ -2901,7 +2901,7 @@ class EdukasiData {
       deskripsi: 'Amalan sederhana untuk menghiasi aktivitas sehari-hari.',
       pengantar: 'Setiap hari memiliki kesempatan untuk mendekatkan diri kepada Allah. Yuk, mulai dari amalan sederhana yang bisa dilakukan secara rutin.',
       warna: '0xFF00897B',
-      ikon: 'wb_sunny',
+      ikon: 'sun',
       subkategori: [
         // =====================================================
         // 1. AMALAN PAGI
@@ -3663,7 +3663,7 @@ class EdukasiData {
       deskripsi: 'Membentuk pribadi yang santun, bertanggung jawab, dan peduli sesama.',
       pengantar: 'Akhlak yang baik bukan hanya terlihat dari perkataan, tetapi juga dari sikap dan tindakan kita setiap hari. Yuk, belajar memperbaiki diri mulai dari hal-hal sederhana.',
       warna: '0xFF8D6E63',
-      ikon: 'volunteer_activism',
+      ikon: 'hearth',
       subkategori: [
         // =====================================================
         // 1. AKHLAK TERHADAP DIRI SENDIRI
@@ -4234,7 +4234,7 @@ class EdukasiData {
           'Memahami dasar keyakinan dan memperkuat hubungan dengan Allah.',
       pengantar: 'Keimanan menjadi landasan seorang muslim dalam menjalani kehidupan. Yuk, kenali dasar-dasar aqidah Islam agar ibadah dan perilaku kita semakin terarah.',
       warna: '0xFF5C6BC0',
-      ikon: 'auto_awesome',
+      ikon: 'landmark',
       subkategori: [
         // =====================================================
         // 1. RUKUN IMAN
@@ -4839,7 +4839,7 @@ class EdukasiData {
       deskripsi: 'Mengenal perjalanan para nabi, sahabat, dan perkembangan peradaban Islam.',
       pengantar: 'Sejarah bukan hanya cerita masa lalu. Dari perjalanan para nabi dan generasi awal Islam, kita dapat mengambil pelajaran tentang kesabaran, keberanian, ilmu, dan perjuangan.',
       warna: '0xFFAD7A32',
-      ikon: 'account_balance',
+      ikon: 'scroll',
       subkategori: [
         // =====================================================
         // 1. KISAH PARA NABI
@@ -5388,7 +5388,7 @@ class EdukasiData {
           'Belajar berbagi, bertransaksi dengan jujur, dan menjaga hak sesama.',
       pengantar: 'Islam mengajarkan keseimbangan antara hubungan dengan Allah dan hubungan dengan sesama manusia. Yuk, kenali cara mengelola harta dan melakukan transaksi sesuai prinsip Islam.',
       warna: '0xFF4F7C5B',
-      ikon: 'handshake',
+      ikon: 'coins',
       subkategori: [
         // =====================================================
         // 1. ZAKAT DAN SEDEKAH
@@ -5982,7 +5982,7 @@ class EdukasiData {
       deskripsi: 'Mengenal bulan-bulan penting dan peristiwa besar dalam kalender Islam.',
       pengantar: 'Setiap momen dalam kalender Islam memiliki makna dan pelajaran tersendiri. Yuk, kenali keistimewaan hari-hari besar Islam dan amalan yang dianjurkan di dalamnya.',
       warna: '0xFFB7791F',
-      ikon: 'celebration',
+      ikon: 'calendar',
       subkategori: [
         // =====================================================
         // 1. RAMADAN
@@ -6871,7 +6871,7 @@ class EdukasiData {
       deskripsi: 'Membangun keluarga harmonis dan kehidupan sosial yang berlandaskan nilai Islam.',
       pengantar: 'Kebaikan dalam Islam dimulai dari diri sendiri, kemudian tumbuh dalam keluarga dan lingkungan sekitar. Yuk, pelajari bagaimana Islam mengajarkan kasih sayang, tanggung jawab, dan kepedulian dalam kehidupan sehari-hari.',
       warna: '0xFFAD718D',
-      ikon: 'family_restroom',
+      ikon: 'users',
       subkategori: [
         // =====================================================
         // 1. PERNIKAHAN

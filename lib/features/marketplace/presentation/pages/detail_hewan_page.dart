@@ -914,7 +914,10 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const CheckoutQurbanPage(),
+                        builder: (context) => CheckoutQurbanPage(
+                          livestockId: widget.livestockId,
+                          livestock: _livestock!,
+                        ),
                       ),
                     );
                   }
