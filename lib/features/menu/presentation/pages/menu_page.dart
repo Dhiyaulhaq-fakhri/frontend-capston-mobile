@@ -1,4 +1,7 @@
+
 import 'package:flutter/material.dart';
+
+import 'package:frontend_capston/core/auth_guard.dart';
 import 'package:frontend_capston/features/marketplace/presentation/pages/catalog_page.dart';
 import 'package:frontend_capston/features/information/presentation/pages/edukasi_page.dart';
 import 'package:frontend_capston/features/information/presentation/pages/kalender_page.dart';
@@ -17,12 +20,14 @@ class MenuPage extends StatefulWidget {
 class _MenuPageState extends State<MenuPage> {
   final TextEditingController _searchController = TextEditingController();
 
-  // COLORS
   static const Color pageBg = Color(0xFFFAF8FF);
   static const Color darkGreen = Color(0xFF004D2B);
   static const Color textDark = Color(0xFF172238);
   static const Color textMuted = Color(0xFF59635F);
   static const Color orange = Color(0xFFFFA51E);
+
+  String _searchQuery = '';
+  String? _expandedFeature;
 
   @override
   void dispose() {
@@ -30,11 +35,193 @@ class _MenuPageState extends State<MenuPage> {
     super.dispose();
   }
 
+  // =====================================================
+  // DAFTAR SEMUA FITUR
+  // =====================================================
+
+  List<ExpandableFeatureCard> _transactionFeatures() {
+    return [
+      ExpandableFeatureCard(
+        icon: Icons.dns_outlined,
+        title: 'Katalog Hewan',
+        subtitle: 'Temukan pilihan hewan ternak sehat dan sesuai',
+        popular: true,
+        longDescription:
+            'Jelajahi berbagai pilihan sapi, kambing, dan domba berkualitas unggul dari peternak terpercaya. Dilengkapi dengan detail bobot, usia, serta jaminan 100% sehat dan layak kurban.',
+        onButtonPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const CatalogPage(),
+            ),
+          );
+        },
+      ),
+    ];
+  }
+
+  List<ExpandableFeatureCard> _serviceFeatures() {
+    return [
+      ExpandableFeatureCard(
+        icon: Icons.account_balance_wallet_outlined,
+        title: 'Tabungan Qurban',
+        subtitle: 'Rencanakan & cicil kurban',
+        popular: true,
+        longDescription:
+            'Tabung dana kurban secara bertahap setiap bulan sesuai kemampuan Anda. Pembayaran terencana agar ibadah kurban terasa ringan tanpa beban di akhir.',
+        onButtonPressed: () async {
+          final allowed = await AuthGuard.requireLogin(context);
+
+          if (!allowed || !mounted) return;
+
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const TabunganPage(),
+            ),
+          );
+        },
+      ),
+      ExpandableFeatureCard(
+        icon: Icons.pets_outlined,
+        title: 'Sapi Berkelompok',
+        subtitle: 'Patungan sapi lebih ringan',
+        popular: false,
+        longDescription:
+            'Solusi cerdas berkurban sapi dengan biaya lebih terjangkau. Gabung bersama 2 - 7 sohibul kurban lainnya untuk mendapatkan sapi kualitas premium.',
+      ),
+      ExpandableFeatureCard(
+        icon: Icons.trending_up,
+        title: 'Qurvest',
+        subtitle: 'Investasi anakan, panen untungnya',
+        popular: false,
+        longDescription:
+            'Beli bibit ternak sekarang dan biarkan mitra kami merawatnya. Saat panen, pilih untuk mengambil hewan dewasa atau cairkan dalam bentuk bagi hasil penjualan.',
+        onButtonPressed: () async {
+          final allowed = await AuthGuard.requireLogin(context);
+
+          if (!allowed || !mounted) return;
+
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const QurvestPage(),
+            ),
+          );
+        },
+      ),
+    ];
+  }
+
+  List<ExpandableFeatureCard> _otherFeatures() {
+    return [
+      ExpandableFeatureCard(
+        icon: Icons.calendar_month_outlined,
+        title: 'Kalender Islam',
+        subtitle: 'Jadwal kurban & hari besar Islam',
+        popular: true,
+        longDescription:
+            'Cek tanggalan Hijriah harian yang akurat. Dilengkapi dengan penanda hari-hari besar Islam dan jadwal puasa sunnah (seperti Arafah dan Tarwiyah) sepanjang tahun.',
+        onButtonPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const KalenderPage(),
+            ),
+          );
+        },
+      ),
+      ExpandableFeatureCard(
+        icon: Icons.savings_outlined,
+        title: 'Trendharga',
+        subtitle: 'Pantau grafik harga pasar hewan',
+        popular: true,
+        longDescription:
+            'Transparansi harga sapi dan kambing di ujung jari Anda. Lihat riwayat grafik harga terkini dan proyeksi kenaikan menjelang Idul Adha agar perencanaan dana lebih presisi.',
+        onButtonPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const TrendhargaPage(),
+            ),
+          );
+        },
+      ),
+      ExpandableFeatureCard(
+        icon: Icons.menu_book_outlined,
+        title: 'Edukasi Fiqih',
+        subtitle: 'Pahami syarat sah ibadah kurban',
+        popular: false,
+        longDescription:
+            'Pelajari tata cara, syarat sah hewan, dan hukum pembagian daging kurban sesuai sunnah. Pastikan ibadah Anda sempurna berdasarkan dalil yang sahih.',
+        onButtonPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const EdukasiPage(),
+            ),
+          );
+        },
+      ),
+    ];
+  }
+
+  List<ExpandableFeatureCard> _partnershipFeatures() {
+    return [
+      ExpandableFeatureCard(
+        icon: Icons.support_agent_outlined,
+        title: 'Kemitraan',
+        subtitle: 'Gabung jadi mitra peternak kami',
+        popular: true,
+        longDescription:
+            'Bergabunglah dalam ekosistem Qurbankan. Daftarkan peternakan Anda, jangkau ribuan pembeli digital, dan tingkatkan penjualan hewan kurban dengan sistem yang transparan.',
+        onButtonPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const KemitraanPage(),
+            ),
+          );
+        },
+      ),
+    ];
+  }
+
+  // =====================================================
+  // SEARCH
+  // =====================================================
+
+  bool _matchesSearch(ExpandableFeatureCard feature) {
+    if (_searchQuery.isEmpty) return true;
+
+    final searchableText = [
+      feature.title,
+      feature.subtitle,
+      feature.longDescription,
+    ].join(' ').toLowerCase();
+
+    return searchableText.contains(_searchQuery);
+  }
+
+  bool get _hasSearchResults {
+    final allFeatures = [
+      ..._transactionFeatures(),
+      ..._serviceFeatures(),
+      ..._otherFeatures(),
+      ..._partnershipFeatures(),
+    ];
+
+    return allFeatures.any(_matchesSearch);
+  }
+
+  // =====================================================
+  // BUILD
+  // =====================================================
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: pageBg,
-
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -42,194 +229,150 @@ class _MenuPageState extends State<MenuPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // BANNER
               _banner(),
 
               const SizedBox(height: 17),
 
-              // SEARCH BAR
               _searchBar(),
 
               const SizedBox(height: 17),
 
-              // TRANSAKSI & MARKETPLACE
-              _sectionTitle('Transaksi & Marketplace', color: darkGreen),
+              if (_searchQuery.isNotEmpty && !_hasSearchResults)
+                _emptySearchResult()
+              else ...[
+                _buildFeatureSection(
+                  'Transaksi & Marketplace',
+                  darkGreen,
+                  _transactionFeatures(),
+                ),
 
-              const SizedBox(height: 15),
+                _buildFeatureSection(
+                  'Inovasi & Layanan Unggulan',
+                  orange,
+                  _serviceFeatures(),
+                ),
 
-              ExpandableFeatureCard(
-                icon: Icons.dns_outlined,
-                title: 'Katalog Hewan',
-                subtitle: 'Temukan pilihan hewan ternak sehat dan sesuai',
-                popular: true,
-                longDescription: 'Jelajahi berbagai pilihan sapi, kambing, dan domba berkualitas unggul dari peternak terpercaya. Dilengkapi dengan detail bobot, usia, serta jaminan 100% sehat dan layak kurban.',
-                onButtonPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const CatalogPage(),
-                    ),
-                  );
-                },
-              ),
+                _buildFeatureSection(
+                  'Fitur - Fitur lainnya',
+                  orange,
+                  _otherFeatures(),
+                ),
 
-              const SizedBox(height: 14),
+                _buildFeatureSection(
+                  'Kemitraan & Pusat Bantuan',
+                  orange,
+                  _partnershipFeatures(),
+                ),
 
-              // INOVASI & LAYANAN
-              _sectionTitle('Inovasi & Layanan Unggulan', color: orange),
-
-              const SizedBox(height: 15),
-
-              ExpandableFeatureCard(
-                icon: Icons.account_balance_wallet_outlined,
-                title: 'Tabungan Qurban',
-                subtitle: 'Rencanakan & cicil kurban',
-                popular: true,
-                longDescription: 'Tabung dana kurban secara bertahap setiap bulan sesuai kemampuan Anda. Pembayaran terencana agar ibadah kurban terasa ringan tanpa beban di akhir.',
-                onButtonPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const TabunganPage(),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 14),
-
-              ExpandableFeatureCard(
-                icon: Icons.pets_outlined,
-                title: 'Sapi Berkelompok',
-                subtitle: 'Patungan sapi lebih ringan',
-                popular: false,
-                longDescription: 'Solusi cerdas berkurban sapi dengan biaya lebih terjangkau. Gabung bersama 2 - 7 sohibul kurban lainnya untuk mendapatkan sapi kualitas premium',
-                // onButtonPressed: () {
-
-                // },
-              ),
-
-              const SizedBox(height: 14),
-
-              ExpandableFeatureCard(
-                icon: Icons.trending_up,
-                title: 'Qurvest',
-                subtitle: 'Investasi anakan, panen untungnya',
-                popular: false,
-                longDescription: 'Beli bibit ternak sekarang dan biarkan mitra kami merawatnya. Saat panen, pilih untuk mengambil hewan dewasa atau cairkan dalam bentuk bagi hasil penjualan.',
-                onButtonPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const QurvestPage(),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 18),
-
-              // FITUR LAINNYA
-              _sectionTitle('Fitur - Fitur lainnya', color: orange),
-
-              const SizedBox(height: 15),
-
-              ExpandableFeatureCard(
-                icon: Icons.calendar_month_outlined,
-                title: 'Kalender Islam',
-                subtitle: 'Jadwal kurban & hari besar Islam',
-                popular: true,
-                longDescription: 'Cek tanggalan Hijriah harian yang akurat. Dilengkapi dengan penanda hari-hari besar Islam dan jadwal puasa sunnah (seperti Arafah dan Tarwiyah) sepanjang tahun.',
-                onButtonPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const KalenderPage(),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 14),
-
-              ExpandableFeatureCard(
-                icon: Icons.savings_outlined,
-                title: 'Trendharga',
-                subtitle: 'Pantau grafik harga pasar hewan',
-                popular: true,
-                longDescription: 'Transparansi harga sapi dan kambing di ujung jari Anda. Lihat riwayat grafik harga terkini dan proyeksi kenaikan menjelang Idul Adha agar perencanaan dana lebih presisi.',
-                onButtonPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const TrendhargaPage(),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 14),
-
-              ExpandableFeatureCard(
-                icon: Icons.menu_book_outlined,
-                title: 'Edukasi Fiqih',
-                subtitle: 'Pahami syarat sah ibadah kurban',
-                popular: false,
-                longDescription: 'Pelajari tata cara, syarat sah hewan, dan hukum pembagian daging kurban sesuai sunnah. Pastikan ibadah Anda sempurna berdasarkan dalil yang sahih.',
-                onButtonPressed: () {
-                  //   // Nanti kalau halaman katalog sudah siap, isi di sini
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const EdukasiPage(),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 18),
-
-              // KEMITRAAN
-              _sectionTitle('Kemitraan & Pusat Bantuan', color: orange),
-
-              const SizedBox(height: 15),
-
-              ExpandableFeatureCard(
-                icon: Icons.support_agent_outlined,
-                title: 'Kemitraan',
-                subtitle: 'Gabung jadi mitra peternak kami',
-                popular: true,
-                longDescription: 'Bergabunglah dalam ekosistem Qurbankan. Daftarkan peternakan Anda, jangkau ribuan pembeli digital, dan tingkatkan penjualan hewan kurban dengan sistem yang transparan.',
-                onButtonPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const KemitraanPage(),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 16),
-
-              // JAMINAN SYARIAH
-              _guaranteeCard(),
+                if (_searchQuery.isEmpty) ...[
+                  const SizedBox(height: 2),
+                  _guaranteeCard(),
+                ],
+              ],
 
               const SizedBox(height: 10),
             ],
           ),
         ),
       ),
-
-      // =====================================
-      // BOTTOM NAVIGATION FIXED
-      // =====================================
     );
   }
 
-  // ==========================================
+  // =====================================================
+  // FEATURE SECTION DAN FILTER
+  // =====================================================
+
+  Widget _buildFeatureSection(
+    String title,
+    Color color,
+    List<ExpandableFeatureCard> features,
+  ) {
+    final filteredFeatures = features.where(_matchesSearch).toList();
+
+    if (filteredFeatures.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle(title, color: color),
+
+        const SizedBox(height: 15),
+
+        ...filteredFeatures.map((feature) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: ExpandableFeatureCard(
+              key: ValueKey(feature.title),
+              icon: feature.icon,
+              title: feature.title,
+              subtitle: feature.subtitle,
+              longDescription: feature.longDescription,
+              popular: feature.popular,
+              onButtonPressed: feature.onButtonPressed,
+              isExpanded: _expandedFeature == feature.title,
+              onToggle: () {
+                setState(() {
+                  if (_expandedFeature == feature.title) {
+                    _expandedFeature = null;
+                  } else {
+                    _expandedFeature = feature.title;
+                  }
+                });
+              },
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _emptySearchResult() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 20,
+        vertical: 35,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.search_off_rounded,
+            size: 45,
+            color: Colors.grey.shade400,
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Fitur Tidak Ditemukan',
+            style: TextStyle(
+              color: textDark,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Tidak ada fitur yang cocok dengan "$_searchQuery". Coba kata kunci lainnya.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: textMuted,
+              fontSize: 12,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =====================================================
   // BANNER
-  // ==========================================
+  // =====================================================
 
   Widget _banner() {
     return ClipRRect(
@@ -240,7 +383,6 @@ class _MenuPageState extends State<MenuPage> {
         child: Image.asset(
           'resources/menu_banner.png',
           fit: BoxFit.cover,
-
           errorBuilder: (context, error, stackTrace) {
             return Container(
               color: const Color(0xFF007A50),
@@ -260,9 +402,9 @@ class _MenuPageState extends State<MenuPage> {
     );
   }
 
-  // ==========================================
+  // =====================================================
   // SEARCH BAR
-  // ==========================================
+  // =====================================================
 
   Widget _searchBar() {
     return Container(
@@ -281,7 +423,11 @@ class _MenuPageState extends State<MenuPage> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.manage_search, color: darkGreen, size: 20),
+          const Icon(
+            Icons.manage_search,
+            color: darkGreen,
+            size: 20,
+          ),
 
           const SizedBox(width: 7),
 
@@ -289,13 +435,23 @@ class _MenuPageState extends State<MenuPage> {
             child: TextField(
               controller: _searchController,
               textAlignVertical: TextAlignVertical.center,
-              style: const TextStyle(fontSize: 12, color: textDark),
+              style: const TextStyle(
+                fontSize: 12,
+                color: textDark,
+              ),
               onChanged: (value) {
-                setState(() {});
+                setState(() {
+                  _searchQuery = value.trim().toLowerCase();
+                  _expandedFeature = null;
+                });
               },
               decoration: const InputDecoration(
-                hintText: 'Cari layanan, fitur, panduan, atau sertifikat...',
-                hintStyle: TextStyle(color: Color(0xFF89918D), fontSize: 12),
+                hintText:
+                    'Cari layanan, fitur, panduan, atau sertifikat...',
+                hintStyle: TextStyle(
+                  color: Color(0xFF89918D),
+                  fontSize: 12,
+                ),
                 border: InputBorder.none,
                 isCollapsed: true,
               ),
@@ -306,11 +462,17 @@ class _MenuPageState extends State<MenuPage> {
             onTap: () {
               if (_searchController.text.isNotEmpty) {
                 _searchController.clear();
-                setState(() {});
+
+                setState(() {
+                  _searchQuery = '';
+                  _expandedFeature = null;
+                });
               }
             },
             child: Icon(
-              _searchController.text.isEmpty ? Icons.search : Icons.close,
+              _searchController.text.isEmpty
+                  ? Icons.search
+                  : Icons.close,
               size: 20,
               color: darkGreen,
             ),
@@ -320,11 +482,14 @@ class _MenuPageState extends State<MenuPage> {
     );
   }
 
-  // ==========================================
+  // =====================================================
   // SECTION TITLE
-  // ==========================================
+  // =====================================================
 
-  Widget _sectionTitle(String title, {required Color color}) {
+  Widget _sectionTitle(
+    String title, {
+    required Color color,
+  }) {
     return Row(
       children: [
         Container(
@@ -350,14 +515,18 @@ class _MenuPageState extends State<MenuPage> {
       ],
     );
   }
-  // ==========================================
+
+  // =====================================================
   // GUARANTEE CARD
-  // ==========================================
+  // =====================================================
 
   Widget _guaranteeCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 14,
+      ),
       decoration: BoxDecoration(
         color: const Color(0xFFE9ECFF),
         borderRadius: BorderRadius.circular(13),
@@ -399,7 +568,11 @@ class _MenuPageState extends State<MenuPage> {
                 Text(
                   'Diawasi Dewan Syariah Nasional, Dewan Pakar '
                   'Peternakan IPB, & Sertifikasi Halal.',
-                  style: TextStyle(color: textMuted, fontSize: 11, height: 1.3),
+                  style: TextStyle(
+                    color: textMuted,
+                    fontSize: 11,
+                    height: 1.3,
+                  ),
                 ),
               ],
             ),
@@ -410,14 +583,21 @@ class _MenuPageState extends State<MenuPage> {
   }
 }
 
-// --- WIDGET BARU UNTUK CARD YANG BISA EXPAND ---
+// =========================================================
+// EXPANDABLE FEATURE CARD
+// =========================================================
+
 class ExpandableFeatureCard extends StatefulWidget {
   final IconData icon;
   final String title;
   final String subtitle;
-  final String longDescription; // Deskripsi panjang saat di-expand
+  final String longDescription;
   final bool popular;
-  final VoidCallback? onButtonPressed; // <-- TAMBAHKAN PARAMETER INI
+  final VoidCallback? onButtonPressed;
+
+  // State dropdown dikendalikan oleh MenuPage.
+  final bool isExpanded;
+  final VoidCallback? onToggle;
 
   const ExpandableFeatureCard({
     super.key,
@@ -426,16 +606,18 @@ class ExpandableFeatureCard extends StatefulWidget {
     required this.subtitle,
     required this.longDescription,
     this.popular = false,
-    this.onButtonPressed, // <-- TAMBAHKAN DI CONSTRUCTOR
+    this.onButtonPressed,
+    this.isExpanded = false,
+    this.onToggle,
   });
 
   @override
-  State<ExpandableFeatureCard> createState() => _ExpandableFeatureCardState();
+  State<ExpandableFeatureCard> createState() =>
+      _ExpandableFeatureCardState();
 }
 
-class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
-  bool _isExpanded = false;
-
+class _ExpandableFeatureCardState
+    extends State<ExpandableFeatureCard> {
   final Color darkGreen = const Color(0xFF004D2B);
   final Color iconBg = const Color(0xFFD6E6DF);
   final Color textDark = const Color(0xFF172238);
@@ -444,21 +626,23 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          _isExpanded = !_isExpanded;
-        });
-      },
+      onTap: widget.onToggle,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(13),
-          border: _isExpanded
-              ? Border.all(color: darkGreen.withValues(alpha: 0.3), width: 1.5)
+          border: widget.isExpanded
+              ? Border.all(
+                  color: darkGreen.withOpacity(0.3),
+                  width: 1.5,
+                )
               : null,
           boxShadow: const [
             BoxShadow(
@@ -470,7 +654,7 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
         ),
         child: Column(
           children: [
-            // --- BARIS ATAS (Icon, Title, Subtitle) ---
+            // BARIS ATAS
             Row(
               children: [
                 Container(
@@ -480,9 +664,15 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                     color: iconBg,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(widget.icon, color: darkGreen, size: 23),
+                  child: Icon(
+                    widget.icon,
+                    color: darkGreen,
+                    size: 23,
+                  ),
                 ),
+
                 const SizedBox(width: 12),
+
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -503,8 +693,10 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                               ),
                             ),
                           ),
+
                           if (widget.popular) ...[
                             const SizedBox(width: 7),
+
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
@@ -527,7 +719,9 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                           ],
                         ],
                       ),
+
                       const SizedBox(height: 3),
+
                       Text(
                         widget.subtitle,
                         maxLines: 1,
@@ -541,9 +735,11 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                     ],
                   ),
                 ),
+
                 const SizedBox(width: 5),
+
                 AnimatedRotation(
-                  turns: _isExpanded ? 0.25 : 0.0,
+                  turns: widget.isExpanded ? 0.25 : 0.0,
                   duration: const Duration(milliseconds: 300),
                   child: const Icon(
                     Icons.chevron_right,
@@ -554,11 +750,11 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
               ],
             ),
 
-            // --- BAGIAN DESKRIPSI & TOMBOL (MUNCUL SAAT DIKLIK) ---
+            // DESKRIPSI DAN TOMBOL
             AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
-              child: _isExpanded
+              child: widget.isExpanded
                   ? Container(
                       width: double.infinity,
                       margin: const EdgeInsets.only(top: 12),
@@ -571,12 +767,9 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                           ),
                         ),
                       ),
-                      // Bungkus dengan Column untuk menaruh Deskripsi & Tombol
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment
-                            .stretch, // Agar tombol full width
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          // 1. Teks Deskripsi
                           Text(
                             widget.longDescription,
                             style: TextStyle(
@@ -585,27 +778,24 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                               height: 1.5,
                             ),
                           ),
+
                           const SizedBox(height: 12),
 
-                          // 2. TOMBOL AKSI
                           Align(
-                            alignment:
-                                Alignment.centerRight, // Posisi tombol di kanan
+                            alignment: Alignment.centerRight,
                             child: SizedBox(
                               height: 36,
                               child: ElevatedButton(
-                                onPressed:
-                                    widget.onButtonPressed ??
+                                onPressed: widget.onButtonPressed ??
                                     () {
-                                      // Aksi default jika onButtonPressed belum diisi
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
-                                            const SnackBar(
-                                              content: Text(
-                                                'Halaman belum tersedia',
-                                              ),
-                                            ),
-                                          );
+                                        const SnackBar(
+                                          content: Text(
+                                            'Halaman belum tersedia',
+                                          ),
+                                        ),
+                                      );
                                     },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: darkGreen,
@@ -620,14 +810,16 @@ class _ExpandableFeatureCardState extends State<ExpandableFeatureCard> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      "Selengkapnya",
+                                      'Selengkapnya',
                                       style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
+
                                     SizedBox(width: 4),
+
                                     Icon(
                                       Icons.arrow_forward,
                                       color: Colors.white,

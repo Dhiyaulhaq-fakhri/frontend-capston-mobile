@@ -39,6 +39,20 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
+  void _openLegalPage(String type) {
+    final isTerms = type == 'terms';
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => LegalDocumentPage(
+          title: isTerms ? 'Syarat & Ketentuan' : 'Kebijakan Privasi',
+          sections: isTerms ? _termsSections : _privacySections,
+        ),
+      ),
+    );
+  }
+
   Future<void> _handleRegister() async {
     final name = _nameController.text.trim();
     final phone = _phoneController.text.trim();
@@ -331,40 +345,68 @@ class _RegisterPageState extends State<RegisterPage> {
                                           ),
                                         ),
                                         onChanged: (value) {
-                                          setState(
-                                            () => _isAgreed = value ?? false,
-                                          );
+                                          setState(() {
+                                            _isAgreed = value ?? false;
+                                          });
                                         },
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Expanded(
-                                      child: Text.rich(
-                                        TextSpan(
-                                          text: "Saya menyetujui ",
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: Colors.black87,
+                                    Expanded(
+                                      child: Wrap(
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
+                                        children: [
+                                          const Text(
+                                            'Saya telah membaca dan menyetujui ',
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              color: Colors.black87,
+                                            ),
                                           ),
-                                          children: [
-                                            TextSpan(
-                                              text: "Syarat & Ketentuan ",
+                                          InkWell(
+                                            onTap: () =>
+                                                _openLegalPage('terms'),
+                                            child: Text(
+                                              'Syarat & Ketentuan',
                                               style: TextStyle(
+                                                fontSize: 11,
+                                                color: primaryGreen,
                                                 fontWeight: FontWeight.bold,
+                                                decoration:
+                                                    TextDecoration.underline,
                                               ),
                                             ),
-                                            TextSpan(text: "serta "),
-                                            TextSpan(
-                                              text: "Kebijakan Privasi ",
+                                          ),
+                                          const Text(
+                                            ' serta ',
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              color: Colors.black87,
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () =>
+                                                _openLegalPage('privacy'),
+                                            child: Text(
+                                              'Kebijakan Privasi',
                                               style: TextStyle(
+                                                fontSize: 11,
+                                                color: primaryGreen,
                                                 fontWeight: FontWeight.bold,
+                                                decoration:
+                                                    TextDecoration.underline,
                                               ),
                                             ),
-                                            TextSpan(
-                                              text: "Akad Syariah TernakKu.",
+                                          ),
+                                          const Text(
+                                            ' Qurbankan.',
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              color: Colors.black87,
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
@@ -376,7 +418,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                   width: double.infinity,
                                   height: 50,
                                   child: ElevatedButton(
-                                    onPressed: _isLoading
+                                    onPressed: (_isLoading || !_isAgreed)
                                         ? null
                                         : _handleRegister,
                                     style: ElevatedButton.styleFrom(
@@ -571,6 +613,207 @@ class _RegisterPageState extends State<RegisterPage> {
             width: 1.5,
           ), // Garis hijau saat fokus
         ),
+      ),
+    );
+  }
+
+  final List<Map<String, String>> _termsSections = [
+    {
+      'title': '1. Ketentuan Umum',
+      'body': 'Selamat datang di Qurbankan. Dengan membuat akun dan menggunakan aplikasi, pengguna dianggap telah membaca dan memahami ketentuan penggunaan layanan ini.',
+    },
+    {
+      'title': '2. Pendaftaran Akun',
+      'body': 'Pengguna wajib memberikan nama, nomor telepon, dan alamat email yang benar dan masih aktif. Pengguna bertanggung jawab menjaga kerahasiaan kata sandi dan keamanan akunnya.',
+    },
+    {
+      'title': '3. Penggunaan Layanan',
+      'body': 'Qurbankan menyediakan layanan informasi, edukasi, dan fasilitas terkait jual beli serta pengelolaan ternak. Pengguna wajib menggunakan layanan secara bertanggung jawab dan tidak menyalahgunakan fasilitas aplikasi.',
+    },
+    {
+      'title': '4. Informasi Produk dan Harga',
+      'body': 'Informasi hewan, harga, dan estimasi yang ditampilkan dapat berubah. Estimasi harga bukan jaminan harga transaksi. Pengguna disarankan melakukan pemeriksaan dan konfirmasi kepada pihak terkait sebelum melakukan transaksi.',
+    },
+    {
+      'title': '5. Transaksi dan Akad',
+      'body': 'Ketentuan transaksi, pembayaran, pembagian kepemilikan, serta akad syariah harus mengikuti informasi dan kesepakatan yang ditampilkan sebelum pengguna menyetujui transaksi. Pengguna berhak membaca dan memahami ketentuan tersebut terlebih dahulu.',
+    },
+    {
+      'title': '6. Tanggung Jawab Pengguna',
+      'body': 'Pengguna dilarang memberikan informasi palsu, melakukan penipuan, menyalahgunakan akun, atau melakukan tindakan yang merugikan pengguna lain maupun pengelola aplikasi.',
+    },
+    {
+      'title': '7. Perubahan Ketentuan',
+      'body': 'Pengelola dapat memperbarui Syarat dan Ketentuan apabila diperlukan. Perubahan akan diinformasikan melalui aplikasi atau kanal komunikasi resmi.',
+    },
+    {
+      'title': '8. Persetujuan',
+      'body': 'Dengan mencentang persetujuan saat pendaftaran, pengguna menyatakan telah membaca, memahami, dan menyetujui Syarat dan Ketentuan ini.',
+    },
+  ];
+
+  final List<Map<String, String>> _privacySections = [
+    {
+      'title': '1. Informasi yang Dikumpulkan',
+      'body': 'Qurbankan dapat mengumpulkan informasi yang diberikan saat pendaftaran, seperti nama lengkap, nomor telepon, alamat email, dan informasi lain yang diperlukan untuk menggunakan layanan.',
+    },
+    {
+      'title': '2. Penggunaan Informasi',
+      'body': 'Informasi digunakan untuk membuat dan mengelola akun, melakukan autentikasi, menyediakan layanan aplikasi, memberikan pemberitahuan terkait layanan, serta membantu menjaga keamanan akun.',
+    },
+    {
+      'title': '3. Perlindungan Data',
+      'body': 'Pengelola berupaya melindungi informasi pengguna melalui langkah-langkah keamanan yang sesuai. Kata sandi harus diproses dan disimpan secara aman oleh sistem backend, bukan dalam bentuk teks biasa.',
+    },
+    {
+      'title': '4. Pembagian Informasi',
+      'body': 'Informasi pengguna tidak boleh dibagikan sembarangan. Informasi hanya dapat diproses atau dibagikan kepada pihak yang mendukung penyelenggaraan layanan, berdasarkan persetujuan pengguna, atau apabila diwajibkan oleh ketentuan hukum.',
+    },
+    {
+      'title': '5. Penyimpanan Data',
+      'body': 'Informasi disimpan selama diperlukan untuk menyediakan layanan dan memenuhi kewajiban yang berlaku. Pengelola akan melakukan penanganan data sesuai kebijakan penyimpanan dan penghapusan data yang berlaku.',
+    },
+    {
+      'title': '6. Hak Pengguna',
+      'body': 'Pengguna dapat meminta informasi mengenai data pribadinya, melakukan koreksi terhadap informasi yang tidak tepat, atau mengajukan permintaan terkait pengelolaan datanya melalui kanal resmi pengelola.',
+    },
+    {
+      'title': '7. Perubahan Kebijakan',
+      'body': 'Kebijakan Privasi dapat diperbarui sesuai perkembangan layanan dan ketentuan yang berlaku. Pengguna dianjurkan membaca kembali kebijakan ini apabila terdapat perubahan.',
+    },
+  ];
+}
+class LegalDocumentPage extends StatelessWidget {
+  final String title;
+  final List<Map<String, String>> sections;
+
+  const LegalDocumentPage({
+    super.key,
+    required this.title,
+    required this.sections,
+  });
+
+  static const Color primaryGreen = Color(0xFF1B5E20);
+  static const Color backgroundColor = Color(0xFFF5F8F5);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: backgroundColor,
+      appBar: AppBar(
+        backgroundColor: backgroundColor,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back,
+            color: primaryGreen,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(
+            color: primaryGreen,
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: primaryGreen,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.verified_user_outlined,
+                  color: Colors.white,
+                  size: 32,
+                ),
+                SizedBox(height: 12),
+                Text(
+                  'Qurbankan',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'Mohon baca informasi berikut dengan saksama sebelum menggunakan layanan kami.',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          ...sections.map((section) {
+            return Container(
+              margin: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    section['title']!,
+                    style: const TextStyle(
+                      color: primaryGreen,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    section['body']!,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xFF444444),
+                      height: 1.7,
+                    ),
+                    textAlign: TextAlign.justify,
+                  ),
+                ],
+              ),
+            );
+          }),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 48,
+            child: ElevatedButton(
+              onPressed: () => Navigator.pop(context),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: primaryGreen,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: const Text(
+                'Kembali ke Pendaftaran',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+        ],
       ),
     );
   }

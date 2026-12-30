@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend_capston/features/auth/presentation/pages/login_page.dart';
+import 'app/main_screen.dart';
 
 
 void main() {
@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Inter',
         useMaterial3: true,
       ),
-      home: const LoginPage(),
+      home: const MainScreen(),
     );
   }
 }
