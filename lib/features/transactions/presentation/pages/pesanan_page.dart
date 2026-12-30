@@ -9,6 +9,8 @@ import 'package:frontend_capston/services/auth_service.dart';
 import 'package:frontend_capston/core/auth_guard.dart';
 import 'package:frontend_capston/core/api_config.dart';
 
+import 'dart:ui' show FontFeature;
+
 enum OrderStatus {
   pending,
   paid,
@@ -847,8 +849,7 @@ class _PesananPageState extends State<PesananPage> {
 
     final canPay =
         order.status == OrderStatus.pending &&
-        order.expiresAt != null &&
-        remaining.inSeconds > 0;
+        (order.expiresAt == null || remaining.inSeconds > 0);
 
     return Container(
       padding: const EdgeInsets.all(15),
@@ -1010,7 +1011,29 @@ class _PesananPageState extends State<PesananPage> {
 
   Widget _buildCountdown(OrderData order) {
     if (order.expiresAt == null) {
-      return const SizedBox.shrink();
+      return Container(
+        padding: const EdgeInsets.all(11),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFF3D8),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: const Row(
+          children: [
+            Icon(Icons.timer_outlined, color: Color(0xFFB7791F), size: 19),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Menunggu informasi batas waktu pembayaran dari server.',
+                style: TextStyle(
+                  color: Color(0xFF8A5A13),
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
     }
 
     final remaining = order.expiresAt!.difference(DateTime.now());
@@ -1140,7 +1163,7 @@ class _PesananPageState extends State<PesananPage> {
   Future<void> _payOrder(OrderData order) async {
     final remaining = order.expiresAt?.difference(DateTime.now());
 
-    if (remaining == null || remaining.inSeconds <= 0) {
+    if (remaining != null && remaining.inSeconds <= 0) {
       _showMessage('Waktu pembayaran sudah habis.');
       await _loadOrders();
       return;
@@ -1243,11 +1266,33 @@ class _PesananPageState extends State<PesananPage> {
     );
   }
 
+  Future<OrderData?> _refreshOrderById(int orderId) async {
+    await _loadOrders(showLoading: false);
+
+    for (final order in _orders) {
+      if (order.id == orderId) {
+        return order;
+      }
+    }
+
+    return null;
+  }
+
   void _openDetail(OrderData order) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => OrderDetailPage(order: order)),
-    ).then((_) => _loadOrders(showLoading: false));
+      MaterialPageRoute(
+        builder: (_) => OrderDetailPage(
+          order: order,
+          onPay: () => _payOrder(order),
+          onRefresh: _refreshOrderById,
+        ),
+      ),
+    ).then((_) {
+      if (mounted) {
+        _loadOrders(showLoading: false);
+      }
+    });
   }
 }
 
@@ -1255,14 +1300,121 @@ class _PesananPageState extends State<PesananPage> {
 // DETAIL PESANAN
 // ============================================================
 
-class OrderDetailPage extends StatelessWidget {
+class OrderDetailPage extends StatefulWidget {
   final OrderData order;
+  final Future<void> Function() onPay;
+  final Future<OrderData?> Function(int orderId) onRefresh;
 
-  const OrderDetailPage({super.key, required this.order});
+  const OrderDetailPage({
+    super.key,
+    required this.order,
+    required this.onPay,
+    required this.onRefresh,
+  });
 
+  @override
+  State<OrderDetailPage> createState() => _OrderDetailPageState();
+}
+
+class _OrderDetailPageState extends State<OrderDetailPage> {
   static const Color green = Color(0xFF2B4234);
   static const Color darkGreen = Color(0xFF1D3025);
   static const Color background = Color(0xFFF5F7F4);
+
+  late OrderData _order;
+
+  Timer? _timer;
+  bool _isPaying = false;
+  bool _isRefreshing = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _order = widget.order;
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  bool get _canPay {
+    if (_order.status != OrderStatus.pending) return false;
+
+    if (_order.expiresAt == null) return true;
+
+    return _order.expiresAt!.isAfter(DateTime.now());
+  }
+
+  Duration get _remaining {
+    if (_order.expiresAt == null) return Duration.zero;
+
+    final difference = _order.expiresAt!.difference(DateTime.now());
+
+    return difference.isNegative ? Duration.zero : difference;
+  }
+
+  Future<void> _refreshOrder() async {
+    if (_isRefreshing) return;
+
+    setState(() => _isRefreshing = true);
+
+    try {
+      final updated = await widget.onRefresh(_order.id);
+
+      if (!mounted) return;
+
+      if (updated != null) {
+        setState(() {
+          _order = updated;
+        });
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Status pesanan berhasil diperbarui.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Gagal memperbarui status pesanan.')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isRefreshing = false);
+      }
+    }
+  }
+
+  Future<void> _handlePayment() async {
+    if (!_canPay || _isPaying) return;
+
+    setState(() => _isPaying = true);
+
+    try {
+      await widget.onPay();
+
+      if (!mounted) return;
+
+      // Ambil status terbaru setelah proses pembayaran dibuka.
+      await _refreshOrder();
+    } finally {
+      if (mounted) {
+        setState(() => _isPaying = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1276,136 +1428,434 @@ class OrderDetailPage extends StatelessWidget {
           'Detail Pesanan',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
+        actions: [
+          IconButton(
+            onPressed: _isRefreshing ? null : _refreshOrder,
+            tooltip: 'Perbarui status',
+            icon: _isRefreshing
+                ? const SizedBox(
+                    width: 19,
+                    height: 19,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: green,
+                    ),
+                  )
+                : const Icon(Icons.refresh_rounded),
+          ),
+        ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(17),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
               children: [
-                const Text(
-                  'Nomor transaksi',
-                  style: TextStyle(fontSize: 11, color: Colors.grey),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  order.orderNumber,
-                  style: const TextStyle(
-                    color: darkGreen,
-                    fontSize: 16,
+                _buildOrderInformation(),
+                const SizedBox(height: 15),
+
+                if (_order.status == OrderStatus.pending)
+                  _buildPaymentDeadline(),
+
+                const SizedBox(height: 18),
+
+                _sectionTitle('Item pesanan'),
+                const SizedBox(height: 10),
+
+                if (_order.items.isEmpty)
+                  _buildEmptyItems()
+                else
+                  ..._order.items.map(_buildItemCard),
+
+                const SizedBox(height: 18),
+
+                _sectionTitle('Informasi pengiriman'),
+                const SizedBox(height: 10),
+
+                _buildShippingInformation(),
+
+                const SizedBox(height: 18),
+
+                _buildTotalInformation(),
+
+                const SizedBox(height: 25),
+              ],
+            ),
+          ),
+
+          if (_canPay) _buildPaymentButton(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOrderInformation() {
+    return Container(
+      padding: const EdgeInsets.all(17),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Nomor transaksi',
+            style: TextStyle(fontSize: 11, color: Colors.grey),
+          ),
+          const SizedBox(height: 5),
+
+          Text(
+            _order.orderNumber,
+            style: const TextStyle(
+              color: darkGreen,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 13),
+
+          _statusBadge(),
+
+          const Divider(height: 25),
+
+          _detailRow('Tanggal pesanan', _formatDate(_order.createdAt)),
+
+          _detailRow('Jenis pesanan', _order.orderType.toUpperCase()),
+
+          _detailRow('Jumlah item', '${_order.items.length} item'),
+
+          _detailRow('Total pembayaran', _formatRupiah(_order.totalAmount)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentDeadline() {
+    final expired = _order.expiresAt != null && !_canPay;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: expired ? const Color(0xFFFCECEC) : const Color(0xFFFFF3D8),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(
+          color: expired ? const Color(0xFFF2CCCC) : const Color(0xFFF2DCA9),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                expired ? Icons.timer_off_outlined : Icons.timer_outlined,
+                color: expired ? Colors.red : const Color(0xFFB7791F),
+                size: 21,
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Text(
+                  expired
+                      ? 'Waktu pembayaran telah habis'
+                      : 'Batas waktu pembayaran',
+                  style: TextStyle(
+                    color: expired
+                        ? Colors.red.shade800
+                        : const Color(0xFF8A5A13),
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 13),
-                _statusBadge(order),
-                const Divider(height: 25),
-                _detailRow('Tanggal', _formatDate(order.createdAt)),
-                _detailRow('Jenis pesanan', order.orderType.toUpperCase()),
-                _detailRow(
-                  'Total pembayaran',
-                  _formatRupiah(order.totalAmount),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          _sectionTitle('Item pesanan'),
-          const SizedBox(height: 10),
-          ...order.items.map(
-            (item) => Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(13),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
               ),
-              child: Row(
+            ],
+          ),
+
+          const SizedBox(height: 13),
+
+          if (_order.expiresAt != null) ...[
+            Text(
+              _formatDateTime(_order.expiresAt!),
+              style: TextStyle(
+                color: expired ? Colors.red.shade800 : const Color(0xFF8A5A13),
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+
+            if (!expired) ...[
+              const SizedBox(height: 10),
+
+              const Text(
+                'Sisa waktu pembayaran',
+                style: TextStyle(color: Color(0xFF8A5A13), fontSize: 11),
+              ),
+
+              const SizedBox(height: 7),
+
+              Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Container(
-                      width: 65,
-                      height: 65,
-                      color: const Color(0xFFE9EEE7),
-                      child: item.imageUrl == null
-                          ? const Icon(Icons.pets, color: green)
-                          : Image.network(
-                              item.imageUrl!,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) =>
-                                  const Icon(Icons.pets, color: green),
-                            ),
-                    ),
+                  _timeBox(
+                    _remaining.inHours.toString().padLeft(2, '0'),
+                    'Jam',
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item.name,
-                          style: const TextStyle(
-                            color: darkGreen,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${item.type} • ${item.breed}',
-                          style: const TextStyle(
-                            color: Colors.grey,
-                            fontSize: 11,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${item.quantity} × ${_formatRupiah(item.price)}',
-                          style: const TextStyle(fontSize: 11),
-                        ),
-                      ],
-                    ),
+                  _timeSeparator(),
+                  _timeBox(
+                    (_remaining.inMinutes % 60).toString().padLeft(2, '0'),
+                    'Menit',
                   ),
-                  Text(
-                    _formatRupiah(item.subtotal),
-                    style: const TextStyle(
-                      color: darkGreen,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 11,
-                    ),
+                  _timeSeparator(),
+                  _timeBox(
+                    (_remaining.inSeconds % 60).toString().padLeft(2, '0'),
+                    'Detik',
                   ),
                 ],
               ),
+            ],
+          ] else
+            const Text(
+              'Batas waktu pembayaran belum tersedia dari server.',
+              style: TextStyle(color: Color(0xFF8A5A13), fontSize: 11),
+            ),
+
+          if (expired) ...[
+            const SizedBox(height: 8),
+            const Text(
+              'Status akan diperbarui berdasarkan informasi dari server.',
+              style: TextStyle(color: Colors.red, fontSize: 10),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _timeBox(String value, String label) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.75),
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                color: Color(0xFF8A5A13),
+                fontSize: 21,
+                fontWeight: FontWeight.w900,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
+            Text(
+              label,
+              style: const TextStyle(color: Color(0xFF8A5A13), fontSize: 10),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _timeSeparator() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 5),
+      child: Text(
+        ':',
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: Color(0xFF8A5A13),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildItemCard(OrderItemData item) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              width: 65,
+              height: 65,
+              color: const Color(0xFFE9EEE7),
+              child: item.imageUrl == null || item.imageUrl!.isEmpty
+                  ? const Icon(Icons.pets, color: green)
+                  : Image.network(
+                      item.imageUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) =>
+                          const Icon(Icons.pets, color: green),
+                    ),
             ),
           ),
-          const SizedBox(height: 8),
-          _sectionTitle('Informasi pengiriman'),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-            ),
+
+          const SizedBox(width: 12),
+
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _detailRow('Nama penerima', order.recipientName ?? '-'),
-                _detailRow(
-                  'Alamat penerima',
-                  order.recipientAddress ?? order.shippingAddress ?? '-',
+                Text(
+                  item.name,
+                  style: const TextStyle(
+                    color: darkGreen,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                _detailRow('Catatan', order.notes ?? '-'),
+                const SizedBox(height: 4),
+
+                Text(
+                  '${item.type} • ${item.breed}',
+                  style: const TextStyle(color: Colors.grey, fontSize: 11),
+                ),
+
+                const SizedBox(height: 4),
+
+                Text(
+                  '${item.quantity} × ${_formatRupiah(item.price)}',
+                  style: const TextStyle(fontSize: 11),
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 25),
+
+          const SizedBox(width: 8),
+
+          Text(
+            _formatRupiah(item.subtotal),
+            style: const TextStyle(
+              color: darkGreen,
+              fontWeight: FontWeight.bold,
+              fontSize: 11,
+            ),
+          ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildShippingInformation() {
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        children: [
+          _detailRow('Nama penerima', _order.recipientName ?? '-'),
+          _detailRow(
+            'Alamat penerima',
+            _order.recipientAddress ?? _order.shippingAddress ?? '-',
+          ),
+          _detailRow('Catatan', _order.notes ?? '-'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTotalInformation() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: green,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          const Expanded(
+            child: Text(
+              'Total pembayaran',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Text(
+            _formatRupiah(_order.totalAmount),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentButton() {
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 12,
+              offset: const Offset(0, -3),
+            ),
+          ],
+        ),
+        child: SizedBox(
+          width: double.infinity,
+          height: 50,
+          child: ElevatedButton.icon(
+            onPressed: _isPaying ? null : _handlePayment,
+            icon: _isPaying
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
+                : const Icon(Icons.payment_rounded),
+            label: Text(
+              _isPaying ? 'Menyiapkan pembayaran...' : 'Bayar Sekarang',
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: green,
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: Colors.grey,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyItems() {
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: const Text(
+        'Informasi item pesanan tidak tersedia.',
+        style: TextStyle(fontSize: 12),
       ),
     );
   }
@@ -1449,17 +1899,17 @@ class OrderDetailPage extends StatelessWidget {
     );
   }
 
-  Widget _statusBadge(OrderData order) {
+  Widget _statusBadge() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
-        color: order.statusBackground,
+        color: _order.statusBackground,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        order.statusLabel,
+        _order.statusLabel,
         style: TextStyle(
-          color: order.statusColor,
+          color: _order.statusColor,
           fontSize: 10,
           fontWeight: FontWeight.bold,
         ),
@@ -1555,4 +2005,12 @@ String _formatDate(DateTime date) {
   ];
 
   return '${date.day} ${months[date.month - 1]} ${date.year}';
+}
+String _formatDateTime(DateTime date) {
+  final formattedDate = _formatDate(date);
+
+  final hour = date.hour.toString().padLeft(2, '0');
+  final minute = date.minute.toString().padLeft(2, '0');
+
+  return '$formattedDate, $hour:$minute WIB';
 }

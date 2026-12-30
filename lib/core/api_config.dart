@@ -11,4 +11,7 @@ class ApiConfig {
 
   // URL lengkap register
   static String get registerUrl => '$baseUrl$registerEndpoint';
+  static const String googleClientId = '1005183086281-s9cbs7krrd25t7kshaiuk8vv8bl641rt.apps.googleusercontent.com';
+
+  static String get googleLoginUrl => '$baseUrl/auth/google';
 }
